@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/politica-de-privacidad", "destination": "/privacidad", "permanent": true },
+    { "source": "/terminos", "destination": "/privacidad", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

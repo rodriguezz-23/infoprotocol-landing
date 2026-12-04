@@ -68,7 +68,18 @@
     return u + (u.indexOf("?") === -1 ? "?" : "&") +
       "embed_domain=" + encodeURIComponent(location.host || "localhost") +
       "&embed_type=Inline&hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1" +
-      "&background_color=0d0d0d&text_color=ffffff&primary_color=ffd000";
+      "&background_color=0d0d0d&text_color=ffffff&primary_color=ffd000" + prefill();
+  }
+  // Rellena el nombre y el correo del opt-in y pasa los UTM a Calendly.
+  function prefill() {
+    var q = "", lead = getLead(), src = getSource();
+    if (lead) {
+      q += "&name=" + encodeURIComponent(lead.nombre) + "&email=" + encodeURIComponent(lead.email);
+    }
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      if (src[k]) q += "&" + k + "=" + encodeURIComponent(src[k]);
+    });
+    return q;
   }
   function loadCalendar() {
     if (calLoaded) return;
@@ -91,15 +102,124 @@
       if (h > 150) calFrame.style.height = h + "px";
     }
   });
-  if ("IntersectionObserver" in window) {
-    var calIo = new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { loadCalendar(); calIo.disconnect(); }
-    }, { rootMargin: "900px 0px" });
-    calIo.observe(cal);
-  } else {
-    loadCalendar();
+  function startCalendar() {
+    $("bookLink").href = data.bookingUrl + (data.bookingUrl.indexOf("?") === -1 ? "?" : "&") + prefill().slice(1);
+    if ("IntersectionObserver" in window) {
+      var calIo = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { loadCalendar(); calIo.disconnect(); }
+      }, { rootMargin: "900px 0px" });
+      calIo.observe(cal);
+    } else {
+      loadCalendar();
+    }
   }
-  $("bookLink").href = data.bookingUrl;
+
+  /* ---------- Opt-in ----------
+     La landing se ve de fondo pero queda bloqueada hasta que dejan
+     nombre, teléfono y correo. Los datos van al webhook de Zapier y
+     se guardan en el navegador para no volver a pedirlos. */
+  var root = document.documentElement;
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function getLead() { return read("ip_lead"); }
+  function getSource() { return read("ip_src") || {}; }
+
+  // Guarda la procedencia (UTM, fbclid...) de la primera visita con parámetros.
+  (function () {
+    var p = new URLSearchParams(location.search), src = {}, any = false;
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"].forEach(function (k) {
+      if (p.get(k)) { src[k] = p.get(k); any = true; }
+    });
+    if (any) store("ip_src", src);
+  })();
+
+  var optin = $("optin"), form = $("optinForm");
+  var behind = [document.querySelector("main"), document.querySelector("footer"), cta];
+  function setInert(on) {
+    behind.forEach(function (el) {
+      if (!el) return;
+      if (on) { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); }
+      else { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); }
+    });
+  }
+  function unlock() {
+    optin.classList.add("is-leaving");
+    setTimeout(function () {
+      root.classList.remove("locked");
+      optin.classList.remove("is-leaving");
+      setInert(false);
+      startCalendar();
+      onScroll();
+    }, 340);
+  }
+
+  if (root.classList.contains("locked")) {
+    setInert(true);
+    setTimeout(function () { var f = form.querySelector("input"); if (f && window.innerWidth > 760) f.focus(); }, 500);
+  } else {
+    startCalendar();
+  }
+
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function check(name, ok) {
+    var field = form.elements[name].closest(".field");
+    if (field) field.classList.toggle("is-bad", !ok);
+    return ok;
+  }
+  form.addEventListener("input", function (e) {
+    var f = e.target.closest(".field");
+    if (f) f.classList.remove("is-bad");
+    if (e.target.name === "acepto") form.querySelector(".field__err--check").classList.remove("is-on");
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = form.elements;
+    var nombre = el.nombre.value.trim().replace(/\s+/g, " ");
+    var digits = el.telefono.value.replace(/[^\d]/g, "");
+    var email = el.email.value.trim().toLowerCase();
+    var ok = [
+      check("nombre", nombre.length >= 3 && /\s/.test(nombre)),
+      check("telefono", digits.length >= 6 && digits.length <= 15),
+      check("email", emailRe.test(email))
+    ].every(Boolean);
+    var acepto = el.acepto.checked;
+    form.querySelector(".field__err--check").classList.toggle("is-on", !acepto);
+    if (!ok || !acepto) {
+      var bad = form.querySelector(".is-bad input") || (!acepto && el.acepto);
+      if (bad) bad.focus();
+      return;
+    }
+
+    var prefijo = el.prefijo.value.trim();
+    var lead = { nombre: nombre, telefono: prefijo + " " + digits, email: email };
+    var src = getSource();
+    var body = new URLSearchParams({
+      nombre: nombre,
+      telefono: prefijo + digits,
+      prefijo: prefijo,
+      numero: digits,
+      email: email,
+      acepta_privacidad: "si",
+      url: location.href,
+      referrer: document.referrer || "",
+      fecha: new Date().toISOString()
+    });
+    Object.keys(src).forEach(function (k) { body.append(k, src[k]); });
+
+    var btn = form.querySelector(".optin__btn");
+    btn.disabled = true;
+    btn.firstChild.nodeValue = "Accediendo… ";
+    store("ip_lead", lead);
+
+    // Envío "simple" (sin preflight CORS) para que Zapier lo acepte desde el navegador.
+    var sent = false;
+    function done() { if (sent) return; sent = true; unlock(); }
+    try {
+      fetch(data.optinWebhook, { method: "POST", mode: "no-cors", body: body, keepalive: true })
+        .then(done, done);
+    } catch (err) { done(); }
+    setTimeout(done, 2500);
+  });
 
   $("year").textContent = new Date().getFullYear();
 })();

@@ -5,9 +5,8 @@ window.SITE = {
   // Enlace de Calendly de Infoprotocol.
   bookingUrl: "https://calendly.com/infoprotocol/llamada-acceso",
 
-  // Pega aquí el enlace "embed" del vídeo (YouTube/Vimeo/Wistia).
-  // Mientras esté vacío, el botón de play lleva al calendario.
-  vslEmbedUrl: "",
+  // Webhook de Zapier que recibe los datos del opt-in.
+  optinWebhook: "https://hooks.zapier.com/hooks/catch/29494294/45lrcix/",
 
   // Casos de éxito: capturas en /assets/cases/.
   // Cada tarjeta es una lista de capturas. Las capturas cortas (solo texto)
