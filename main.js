@@ -37,15 +37,10 @@
   }
 
   /* ---------- Detalles ligados al scroll ---------- */
-  var frame = $("vslFrame"), cta = $("mobileCta"), book = $("book"), ticking = false;
+  var cta = $("mobileCta"), book = $("book"), ticking = false;
   function onScroll() {
     ticking = false;
     var vh = window.innerHeight;
-    if (!reduced) {
-      var fr = frame.parentElement.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (vh - fr.top) / (vh * 0.75)));
-      frame.style.setProperty("--vsl-scale", (0.95 + 0.05 * p).toFixed(4));
-    }
     var b = book.getBoundingClientRect();
     cta.classList.toggle("is-on", window.scrollY > vh * 0.8 && (b.top > vh || b.bottom < 0));
   }
@@ -64,21 +59,6 @@
     });
   });
 
-  /* ---------- VSL ---------- */
-  $("vslPlay").addEventListener("click", function () {
-    if (data.vslEmbedUrl) {
-      var f = document.createElement("iframe");
-      f.src = data.vslEmbedUrl;
-      f.title = "Vídeo de Infoprotocol";
-      f.allow = "autoplay; fullscreen; picture-in-picture";
-      f.allowFullscreen = true;
-      frame.innerHTML = "";
-      frame.appendChild(f);
-    } else {
-      book.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    }
-  });
-
   /* ---------- Calendly integrado ----------
      Solo el calendario (sin la ficha del evento) y sin scroll interno:
      el iframe crece a la altura que Calendly nos indica. */
@@ -87,7 +67,8 @@
     var u = data.bookingUrl;
     return u + (u.indexOf("?") === -1 ? "?" : "&") +
       "embed_domain=" + encodeURIComponent(location.host || "localhost") +
-      "&embed_type=Inline&hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1";
+      "&embed_type=Inline&hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1" +
+      "&background_color=0d0d0d&text_color=ffffff&primary_color=ffd000";
   }
   function loadCalendar() {
     if (calLoaded) return;

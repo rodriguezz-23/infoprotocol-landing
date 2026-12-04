@@ -2,8 +2,8 @@
  * INFOPROTOCOL: contenido editable de la landing.
  */
 window.SITE = {
-  // Enlace de Calendly (temporal: cámbialo por el del cliente).
-  bookingUrl: "https://calendly.com/youssefzarroukadlbi/30min",
+  // Enlace de Calendly de Infoprotocol.
+  bookingUrl: "https://calendly.com/infoprotocol/llamada-acceso",
 
   // Pega aquí el enlace "embed" del vídeo (YouTube/Vimeo/Wistia).
   // Mientras esté vacío, el botón de play lleva al calendario.
