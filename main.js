@@ -3,9 +3,25 @@
   var data = window.SITE;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
-  var initials = function (name) {
-    return name.split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
-  };
+
+  /* ---------- Píxel de Meta ----------
+     PageView al entrar, Lead al enviar el opt-in y Schedule al reservar
+     en Calendly. Cada evento lleva un event_id para poder deduplicarlo
+     si más adelante se envía también por la API de conversiones. */
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function track(name, params, id) {
+    if (window.fbq) window.fbq("track", name, params || {}, { eventID: id || newId() });
+  }
+  if (data.metaPixelId) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    var savedLead = (function () { try { return JSON.parse(localStorage.getItem("ip_lead")); } catch (e) { return null; } })();
+    window.fbq("init", data.metaPixelId, savedLead ? { em: savedLead.email } : {});
+    track("PageView");
+  }
 
   /* ---------- Casos de éxito: dos filas de capturas en movimiento ---------- */
   var proofs = data.proofs || [];
@@ -97,6 +113,7 @@
   window.addEventListener("message", function (e) {
     if (!calFrame || !/calendly\.com$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
     var d = e.data;
+    if (d && d.event === "calendly.event_scheduled") track("Schedule", { content_name: "Llamada de acceso" });
     if (d && d.event === "calendly.page_height" && d.payload && d.payload.height) {
       var h = parseInt(d.payload.height, 10);
       if (h > 150) calFrame.style.height = h + "px";
@@ -193,7 +210,10 @@
     var prefijo = el.prefijo.value.trim();
     var lead = { nombre: nombre, telefono: prefijo + " " + digits, email: email };
     var src = getSource();
+    var leadId = newId();
+    track("Lead", { content_name: "Opt-in clase gratuita" }, leadId);
     var body = new URLSearchParams({
+      event_id: leadId,
       nombre: nombre,
       telefono: prefijo + digits,
       prefijo: prefijo,
