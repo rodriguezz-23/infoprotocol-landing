@@ -132,9 +132,10 @@
   }
 
   /* ---------- Opt-in ----------
-     La landing se ve de fondo pero queda bloqueada hasta que dejan
-     nombre, teléfono y correo. Los datos van al webhook de Zapier y
-     se guardan en el navegador para no volver a pedirlos. */
+     La landing se puede ver libremente. El vídeo solo se ve después de
+     dejar nombre, teléfono y correo: al pulsar play se abre el opt-in.
+     Los datos van al webhook de Zapier y se guardan en el navegador para
+     no volver a pedirlos. */
   var root = document.documentElement;
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -150,7 +151,7 @@
     if (any) store("ip_src", src);
   })();
 
-  var optin = $("optin"), form = $("optinForm");
+  var optin = $("optin"), form = $("optinForm"), cover = $("vslCover"), lastFocus;
   var behind = [document.querySelector("main"), document.querySelector("footer"), cta];
   function setInert(on) {
     behind.forEach(function (el) {
@@ -159,22 +160,63 @@
       else { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); }
     });
   }
-  function unlock() {
-    optin.classList.add("is-leaving");
-    setTimeout(function () {
-      root.classList.remove("locked");
-      optin.classList.remove("is-leaving");
-      setInert(false);
-      startCalendar();
-      onScroll();
-    }, 340);
+
+  // Cambia la portada por el reproductor de Wistia.
+  function showVideo(play) {
+    var frame = $("vslFrame");
+    if (frame.querySelector("wistia-player")) return;
+    var pl = document.createElement("wistia-player");
+    pl.setAttribute("media-id", "qr5rl8t4j4");
+    pl.setAttribute("aspect", "1.7777777777777777");
+    frame.appendChild(pl);
+    if (cover) cover.remove();
+    if (play) {
+      // Arranca con sonido en cuanto el reproductor esté listo
+      // (el clic en "Ver la clase gratis" cuenta como gesto del usuario).
+      var started = false;
+      function go() {
+        if (started) return;
+        try { pl.muted = false; var r = pl.play(); started = true; if (r && r.catch) r.catch(function () {}); } catch (e) {}
+      }
+      pl.addEventListener("api-ready", go);
+      pl.addEventListener("loaded-media-data", go);
+    }
   }
 
-  if (root.classList.contains("locked")) {
+  function openOptin() {
+    lastFocus = document.activeElement;
+    root.classList.add("optin-open");
     setInert(true);
-    setTimeout(function () { var f = form.querySelector("input"); if (f && window.innerWidth > 760) f.focus(); }, 500);
-  } else {
-    startCalendar();
+    setTimeout(function () { var f = form.querySelector("input"); if (f) f.focus({ preventScroll: true }); }, 60);
+  }
+  function closeOptin(after) {
+    optin.classList.add("is-leaving");
+    setTimeout(function () {
+      root.classList.remove("optin-open");
+      optin.classList.remove("is-leaving");
+      setInert(false);
+      if (after) after(); else if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }, 300);
+  }
+
+  if (getLead()) showVideo(false);
+  if (cover) cover.addEventListener("click", function () {
+    if (getLead()) showVideo(true); else openOptin();
+  });
+  $("optinClose").addEventListener("click", function () { closeOptin(); });
+  optin.addEventListener("click", function (e) { if (e.target === optin) closeOptin(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && root.classList.contains("optin-open")) closeOptin();
+  });
+  startCalendar();
+
+  function unlock() {
+    closeOptin(function () {
+      showVideo(true);
+      // Si el calendario ya estaba cargado, se recarga con el nombre y el correo.
+      if (calFrame) calFrame.src = calendlyUrl();
+      $("bookLink").href = data.bookingUrl + (data.bookingUrl.indexOf("?") === -1 ? "?" : "&") + prefill().slice(1);
+    });
   }
 
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

@@ -848,9 +848,9 @@ h3 { font-weight: 800; letter-spacing: -.025em; }
 
 /* ---------- Opt-in: la landing se ve de fondo pero queda bloqueada ---------- */
 .optin { display: none; }
-html.locked, html.locked body { overflow: hidden; }
-html.locked .mobile-cta { display: none; }
-html.locked .optin {
+html.optin-open, html.optin-open body { overflow: hidden; }
+html.optin-open .mobile-cta { display: none; }
+html.optin-open .optin {
   align-items: center;
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
@@ -920,4 +920,38 @@ html.locked .optin {
   .optin { padding: 12px 10px; }
   .optin__btn { font-size: .92rem; }
   .field__phone select { width: 92px; }
+}
+
+/* ---------- VSL: portada hasta que se registran ---------- */
+.vsl__cover { background: #000; border: 0; cursor: pointer; display: block; inset: 0; padding: 0; position: absolute; width: 100%; }
+.vsl__cover img { display: block; filter: brightness(.78); height: 100%; object-fit: cover; transition: filter .3s; width: 100%; }
+.vsl__cover::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .7)); content: ""; inset: 0; position: absolute; }
+.vsl__cover .vsl__play { z-index: 1; }
+.vsl__cover .vsl__caption { bottom: clamp(18px, 4vw, 34px); z-index: 1; }
+.vsl__cover:hover img { filter: brightness(.9); }
+.vsl__cover:hover .vsl__play { box-shadow: 0 0 50px rgba(255, 208, 0, .5); transform: translate(-50%, -50%) scale(1.05); }
+.vsl__cover:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+
+/* ---------- Opt-in más compacto, con botón de cerrar ---------- */
+.optin__box { max-width: 380px; padding: 22px 22px 18px; position: relative; }
+.optin__close { align-items: center; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 50%; color: #bbb; cursor: pointer; display: flex; font-size: 20px; height: 32px; justify-content: center; line-height: 1; position: absolute; right: 12px; top: 12px; transition: color .2s, background .2s; width: 32px; }
+.optin__close:hover { background: #262626; color: #fff; }
+.optin__tag { font-size: .7rem; }
+.optin__title { font-size: clamp(1.35rem, 5vw, 1.65rem); margin-top: 6px; }
+.optin__sub { font-size: .88rem; margin-top: 4px; }
+.field { margin-top: 10px; }
+.field > span:first-child { font-size: .78rem; margin-bottom: 4px; }
+.field input, .field select { border-radius: 10px; height: 44px; }
+.field__phone select { background-position: calc(100% - 15px) 19px, calc(100% - 10px) 19px; width: 100px; }
+.check { font-size: .76rem; margin-top: 12px; }
+.check input { height: 16px; width: 16px; }
+.optin__btn { font-size: .95rem; margin-top: 14px; padding: 14px 16px; }
+.optin__note { font-size: .72rem; margin-top: 8px; }
+html.optin-open .optin { background: rgba(0, 0, 0, .5); }
+@media (max-width: 480px) {
+  .optin__box { max-width: 340px; padding: 18px 16px 14px; }
+}
+@media (max-width: 600px) {
+  .vsl__cover .vsl__caption { bottom: 10px; font-size: .68rem; }
+  .vsl__cover .vsl__play { height: 54px; top: 44%; width: 80px; }
 }

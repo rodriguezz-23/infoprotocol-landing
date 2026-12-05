@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Lexend+Exa:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
-<script>(function(d){d.classList.add('js');try{if(!localStorage.getItem('ip_lead'))d.classList.add('locked')}catch(e){d.classList.add('locked')}})(document.documentElement)</script>
+<link rel="stylesheet" href="/styles.css?v=15">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ip_lead'))d.classList.add('has-lead')}catch(e){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fast.wistia.com">
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/qr5rl8t4j4.js" async type="module"></script>
@@ -87,7 +87,11 @@
 
         <div class="vsl load" id="vsl" style="--d:.6s">
           <div class="vsl__frame" id="vslFrame">
-            <wistia-player media-id="qr5rl8t4j4" aspect="1.7777777777777777"></wistia-player>
+            <button class="vsl__cover" id="vslCover" type="button" aria-label="Ver el vídeo">
+              <img src="/assets/vsl-cover.jpg" alt="" width="1280" height="720" fetchpriority="high">
+              <span class="vsl__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2Z" fill="currentColor"/></svg></span>
+              <span class="vsl__caption">Pulsa para ver la clase gratis</span>
+            </button>
           </div>
         </div>
       </div>
@@ -163,13 +167,10 @@
 <!-- OPT-IN: bloquea la landing hasta que dejan sus datos -->
 <div class="optin" id="optin" role="dialog" aria-modal="true" aria-labelledby="optinTitle">
   <form class="optin__box" id="optinForm" novalidate>
-    <div class="logo logo--sm optin__logo" aria-hidden="true">
-      <svg class="logo__mark" viewBox="0 0 200 176"><path d="M0 38L11 44V114L105 162V176L0 122Z"/><path d="M28 10L107 52V145L28 103Z"/><path d="M120 50L200 2V97L120 145Z"/></svg>
-      <span class="logo__word">Info Protocol<sup>©</sup></span>
-    </div>
+    <button class="optin__close" id="optinClose" type="button" aria-label="Cerrar">×</button>
     <p class="optin__tag"><i></i>Clase gratuita</p>
-    <h2 class="optin__title" id="optinTitle">Desbloquea la clase <span class="hl">gratis</span></h2>
-    <p class="optin__sub">Déjanos tus datos y accede al vídeo al instante.</p>
+    <h2 class="optin__title" id="optinTitle">Mira la clase <span class="hl">gratis</span></h2>
+    <p class="optin__sub">Déjanos tus datos y el vídeo empieza al instante.</p>
 
     <label class="field">
       <span>Nombre completo</span>
@@ -230,7 +231,7 @@
   </form>
 </div>
 
-<script src="/content.js?v=6"></script>
-<script src="/main.js?v=8"></script>
+<script src="/content.js?v=7"></script>
+<script src="/main.js?v=11"></script>
 </body>
 </html>
