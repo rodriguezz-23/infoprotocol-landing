@@ -6,7 +6,7 @@ window.SITE = {
   bookingUrl: "https://calendly.com/infoprotocol/llamada-acceso",
 
   // ID del Píxel de Meta (solo números). Vacío = el píxel no se carga.
-  metaPixelId: "",
+  metaPixelId: "1510463840973579",
 
   // Webhook de Zapier que recibe los datos del opt-in.
   optinWebhook: "https://hooks.zapier.com/hooks/catch/29494294/45lrcix/",
