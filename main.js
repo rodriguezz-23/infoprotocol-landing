@@ -113,7 +113,11 @@
   window.addEventListener("message", function (e) {
     if (!calFrame || !/calendly\.com$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
     var d = e.data;
-    if (d && d.event === "calendly.event_scheduled") track("Schedule", { content_name: "Llamada de acceso" });
+    if (d && d.event === "calendly.event_scheduled") {
+      track("Schedule", { content_name: "Llamada de acceso" });
+      // Lleva a la página de confirmación (pequeña pausa para que salga el evento del píxel).
+      setTimeout(function () { location.href = "/confirmacion"; }, 600);
+    }
     if (d && d.event === "calendly.page_height" && d.payload && d.payload.height) {
       var h = parseInt(d.payload.height, 10);
       if (h > 150) calFrame.style.height = h + "px";

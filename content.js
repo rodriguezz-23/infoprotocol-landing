@@ -16,7 +16,9 @@ window.SITE = {
   // se agrupan en la misma tarjeta para que todas tengan el mismo tamaño.
   // La mitad de las tarjetas va en la fila de arriba y la otra mitad en la de abajo.
   proofs: [
-    ["hugo-6k", "eyuel-5k", "samuel-10k"],
+    ["hugo-6k"],
+    ["eyuel-5k"],
+    ["samuel-10k"],
     ["samuel-1cliente"],
     ["nahuel-1cliente"],
     ["saul-2cliente"],
