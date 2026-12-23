@@ -1,3 +1,4 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 /* Landing de registro al webinar. Se apoya en styles.css. */
 .w-bar { align-items: center; background: var(--yellow); color: #000; display: flex; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 900; gap: 10px; justify-content: center; letter-spacing: -.01em; line-height: 1.2; padding: 11px 14px; position: sticky; top: 0; z-index: 50; }
 .w-flag { border-radius: 3px; flex: none; height: 18px; width: 27px; }
@@ -98,3 +99,25 @@
 .w-test h2 { line-height: 1.24; }
 .w-bar .w-flag { box-shadow: 0 0 0 1.5px #000; }
 .w-btn.w-btn--link { margin-top: 24px; }
+
+/* Tipografía: Plus Jakarta Sans, blanco con lo destacado en amarillo */
+.w-h1, .w-title, .w-test h2, .t-card h3, .t-res, .w-bar, .w-pill, .w-btn { font-family: "Plus Jakarta Sans", Inter, Arial, sans-serif; }
+.w-h1, .w-title, .w-test h2 { color: #fafafa; font-weight: 600; letter-spacing: -.045em; line-height: 1.12; text-shadow: none; }
+.w-h1 { font-size: clamp(1.9rem, 4vw, 3.35rem); max-width: 25ch; }
+.w-test h2 { font-size: clamp(1.75rem, 3.4vw, 2.7rem); }
+.w-h1 .hl, .w-title .hl, .w-test h2 .hl { background: none; border-radius: 0; color: var(--yellow); -webkit-text-fill-color: var(--yellow); font-weight: 600; padding: 0; }
+.w-bar { font-weight: 700; letter-spacing: -.02em; }
+.w-pill { font-weight: 700; letter-spacing: -.01em; }
+.w-btn { font-weight: 800; }
+.t-res { font-weight: 700; }
+.t-card h3 { font-weight: 700; }
+.w-people { flex-direction: column; gap: 9px; }
+.w-people p { text-align: center; }
+.w-faces img { background: #111; }
+.w-ok .btn { font-family: "Plus Jakarta Sans", Inter, sans-serif; }
+@media (max-width: 760px) { .w-h1 { font-size: min(7.7vw, 2.1rem); } }
+@media (min-width: 761px) {
+  .w-h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); max-width: 31ch; }
+  .w-faces img + img { margin-left: -10px; }
+}
+.w-h1, .w-title, .w-test h2 { letter-spacing: -.04em; word-spacing: .05em; }
