@@ -12,15 +12,7 @@
   all("[data-form]").forEach(function (box) { box.appendChild(tpl.content.cloneNode(true)); });
 
   /* ---------- Fecha ---------- */
-  var when = W.date ? new Date(W.date) : null;
-  var text = "Fecha por confirmar";
-  if (when && !isNaN(when)) {
-    var tz = { timeZone: "Europe/Madrid" };
-    var day = when.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: tz.timeZone });
-    var hour = when.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: tz.timeZone });
-    text = day.charAt(0).toUpperCase() + day.slice(1) + " a las " + hour + " h (hora de España)";
-  }
-  all("[data-date]").forEach(function (el) { el.textContent = text; });
+  all("[data-date]").forEach(function (el) { el.textContent = W.dateText; });
 
   /* ---------- Píxel: solo con cookies aceptadas y en el dominio real ---------- */
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
@@ -65,21 +57,9 @@
       vid.appendChild(p); vid.hidden = false;
     } else if (!live) {
       vid.classList.add("w-video--draft");
-      vid.textContent = "Aquí va el vídeo corto (solo se ve en la vista previa)";
+      vid.textContent = "Aquí va tu VSL";
       vid.hidden = false;
     }
-  }
-
-  /* ---------- Testimonios ---------- */
-  var pr = d.getElementById("proofs");
-  if (pr) {
-    var row = function (hidden) {
-      return W.proofs.map(function (n) {
-        return '<div class="proof"' + (hidden ? ' aria-hidden="true"' : "") + '><img src="/assets/cases/' + n + '.jpg" alt="' +
-          (hidden ? "" : "Mensaje de un alumno en la comunidad") + '" decoding="async"></div>';
-      }).join("");
-    };
-    pr.innerHTML = '<div class="proofs__row"><div class="proofs__track">' + row(false) + row(true) + "</div></div>";
   }
 
   /* ---------- Procedencia (UTM) ---------- */
@@ -90,16 +70,19 @@
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   all("form.w-form").forEach(function (form) {
     var el = form.elements, fail = form.querySelector(".w-form__fail"), btn = form.querySelector("button");
-    var errCheck = form.querySelector(".field__err--check"), label = btn.innerHTML;
+    var label = btn.innerHTML, flag = form.querySelector(".wf__flag"), es = flag.innerHTML;
+    el.prefijo.addEventListener("change", function () {
+      var o = el.prefijo.options[el.prefijo.selectedIndex];
+      if (o.value === "+34") flag.innerHTML = es; else flag.textContent = o.text.split(" ")[0];
+    });
     function mark(name, ok) {
-      el[name].closest(".field").classList.toggle("is-bad", !ok);
+      el[name].closest(".wf").classList.toggle("is-bad", !ok);
       el[name].setAttribute("aria-invalid", ok ? "false" : "true");
       return ok;
     }
     form.addEventListener("input", function (e) {
-      var f = e.target.closest(".field");
+      var f = e.target.closest(".wf");
       if (f) { f.classList.remove("is-bad"); e.target.removeAttribute("aria-invalid"); }
-      if (e.target.name === "acepto") errCheck.classList.remove("is-on");
       fail.textContent = "";
     });
     form.addEventListener("submit", function (e) {
@@ -109,9 +92,8 @@
       var num = el.telefono.value.replace(/\D/g, "");
       var email = el.email.value.trim().toLowerCase();
       var ok = [mark("nombre", nombre.length >= 2), mark("telefono", num.length >= 6 && num.length <= 15), mark("email", emailRe.test(email))].every(Boolean);
-      errCheck.classList.toggle("is-on", !el.acepto.checked);
-      if (!ok || !el.acepto.checked) {
-        (form.querySelector(".is-bad input") || el.acepto).focus();
+      if (!ok) {
+        form.querySelector(".is-bad input").focus();
         return;
       }
       if (!W.webhook) {
