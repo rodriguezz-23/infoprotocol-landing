@@ -1,4 +1,4 @@
-@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Archivo Web"; src: url("/assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 /* Landing de registro al webinar. Se apoya en styles.css. */
 .w-bar { align-items: center; background: var(--yellow); color: #000; display: flex; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 900; gap: 10px; justify-content: center; letter-spacing: -.01em; line-height: 1.2; padding: 11px 14px; position: sticky; top: 0; z-index: 50; }
 .w-flag { border-radius: 3px; flex: none; height: 18px; width: 27px; }
@@ -100,30 +100,30 @@
 .w-bar .w-flag { box-shadow: 0 0 0 1.5px #000; }
 .w-btn.w-btn--link { margin-top: 24px; }
 
-/* Tipografía: Plus Jakarta Sans, blanco con lo destacado en amarillo */
-.w-h1, .w-title, .w-test h2, .t-card h3, .t-res, .w-bar, .w-pill, .w-btn { font-family: "Plus Jakarta Sans", Inter, Arial, sans-serif; }
-.w-h1, .w-title, .w-test h2 { color: #fafafa; font-weight: 600; letter-spacing: -.045em; line-height: 1.12; text-shadow: none; }
-.w-h1 { font-size: clamp(1.9rem, 4vw, 3.35rem); max-width: 25ch; }
-.w-test h2 { font-size: clamp(1.75rem, 3.4vw, 2.7rem); }
-.w-h1 .hl, .w-title .hl, .w-test h2 .hl { background: none; border-radius: 0; color: var(--yellow); -webkit-text-fill-color: var(--yellow); font-weight: 600; padding: 0; }
-.w-bar { font-weight: 700; letter-spacing: -.02em; }
-.w-pill { font-weight: 700; letter-spacing: -.01em; }
-.w-btn { font-weight: 800; }
-.t-res { font-weight: 700; }
-.t-card h3 { font-weight: 700; }
+/* Tipografía: la misma que infoprotocol.io */
+.w-h1, .w-title, .w-test h2, .t-res { font-family: "Archivo Web", Archivo, "Helvetica Neue", Arial, sans-serif; }
+.w-h1, .w-title, .w-test h2 { color: #fff; font-weight: 800; letter-spacing: -.035em; line-height: 1.18; }
+.w-h1 .hl, .w-title .hl, .w-test h2 .hl { background: var(--yellow); border-radius: 0; color: #fff; -webkit-text-fill-color: #fff; font-weight: 800; padding: 0 .14em .02em; text-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
 .w-people { flex-direction: column; gap: 9px; }
 .w-people p { text-align: center; }
 .w-faces img { background: #111; }
-.w-ok .btn { font-family: "Plus Jakarta Sans", Inter, sans-serif; }
-@media (max-width: 760px) { .w-h1 { font-size: min(7.7vw, 2.1rem); } }
+@media (max-width: 760px) { .w-h1 { font-size: min(7vw, 1.9rem); } }
 @media (min-width: 761px) {
   .w-h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); max-width: 31ch; }
   .w-faces img + img { margin-left: -10px; }
 }
-.w-h1, .w-title, .w-test h2 { letter-spacing: -.04em; word-spacing: .05em; }
-/* Titulares a todo el ancho en ordenador */
+/* Ordenador: mismas proporciones que infoprotocol.io.
+   --v es el ancho del vídeo; el titular ocupa ese mismo ancho y todo cabe en la primera pantalla. */
 @media (min-width: 761px) {
-  .w-hero .w-in { width: min(1320px, 100% - 40px); }
-  .w-h1 { font-size: clamp(1.75rem, 3.35vw, 3.15rem); max-width: 100%; }
-  .w-test h2 { max-width: none; }
+  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 372px) * 1.78))); }
+  .w-hero { padding-top: 14px; }
+  .w-bar { font-size: 1.02rem; padding: 8px 14px; }
+  .w-people { gap: 5px; }
+  .w-faces img { height: 44px; width: 44px; }
+  .w-people p { font-size: .92rem; }
+  .w-pill { font-size: .88rem; margin-top: 11px; padding: 8px 20px; }
+  .w-h1 { font-size: calc(var(--v) * .0575); line-height: 1.17; margin-top: 13px; max-width: calc(var(--v) + 40px); }
+  .w-video { border-radius: 24px; margin-top: 18px; width: var(--v); }
+  .w-form { margin-top: 20px; width: min(540px, var(--v)); }
+  .w-test h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); max-width: none; }
 }
