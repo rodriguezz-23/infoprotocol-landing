@@ -121,3 +121,9 @@
   .w-faces img + img { margin-left: -10px; }
 }
 .w-h1, .w-title, .w-test h2 { letter-spacing: -.04em; word-spacing: .05em; }
+/* Titulares a todo el ancho en ordenador */
+@media (min-width: 761px) {
+  .w-hero .w-in { width: min(1320px, 100% - 40px); }
+  .w-h1 { font-size: clamp(1.75rem, 3.35vw, 3.15rem); max-width: 100%; }
+  .w-test h2 { max-width: none; }
+}
