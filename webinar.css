@@ -100,7 +100,7 @@
 /* Ordenador: mismas proporciones que infoprotocol.io.
    --v es el ancho del vídeo; el titular ocupa ese mismo ancho y todo cabe en la primera pantalla. */
 @media (min-width: 761px) {
-  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 372px) * 1.78))); }
+  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 306px) * 1.78))); }
   .w-hero { padding-top: 14px; }
   .w-bar { font-size: 1.02rem; padding: 8px 14px; }
   .w-h1 { font-size: calc(var(--v) * .0575); line-height: 1.17; margin-top: 13px; max-width: calc(var(--v) + 40px); }
