@@ -8,8 +8,12 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   /* ---------- Formularios: el mismo, repetido ---------- */
-  var tpl = d.getElementById("formTpl");
-  all("[data-form]").forEach(function (box) { box.appendChild(tpl.content.cloneNode(true)); });
+  var first = d.getElementById("registro");
+  all("[data-form]").forEach(function (box) {
+    var copy = first.cloneNode(true);
+    copy.removeAttribute("id");
+    box.appendChild(copy);
+  });
 
   /* ---------- Fecha ---------- */
   all("[data-date]").forEach(function (el) { el.textContent = W.dateText; });
