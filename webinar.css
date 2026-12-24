@@ -1,10 +1,15 @@
-@font-face { font-family: "Archivo Web"; src: url("/assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Poppins; src: url("/assets/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Poppins; src: url("/assets/fonts/poppins-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Poppins; src: url("/assets/fonts/poppins-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Poppins; src: url("/assets/fonts/poppins-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Poppins; src: url("/assets/fonts/poppins-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Poppins; src: url("/assets/fonts/poppins-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 /* Landing de registro al webinar. Se apoya en styles.css. */
 .w-bar { align-items: center; background: var(--yellow); color: #000; display: flex; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 900; gap: 10px; justify-content: center; letter-spacing: -.01em; line-height: 1.2; padding: 11px 14px; position: sticky; top: 0; z-index: 50; }
 .w-flag { border-radius: 3px; flex: none; height: 18px; width: 27px; }
 .w-hero { padding: 26px 0 52px; }
 .w-in { align-items: center; display: flex; flex-direction: column; position: relative; text-align: center; }
-.w-h1 { font-family: Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(1.7rem, 3.5vw, 2.95rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.16; margin-top: 18px; max-width: 27ch; }
+.w-h1 { font-family: Poppins, Arial, sans-serif; font-size: clamp(1.7rem, 3.5vw, 2.95rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.16; margin-top: 18px; max-width: 27ch; }
 .w-h1 .hl { border-radius: 4px; font-weight: 800; padding: 0 .14em; }
 .w-video { aspect-ratio: 16 / 9; background: #0b0b0b; border: 1px solid rgba(255, 208, 0, .35); border-radius: 18px; box-shadow: 0 30px 110px rgba(255, 208, 0, .12); margin-top: 26px; overflow: hidden; width: min(760px, 100%); }
 .w-video[hidden] { display: none; }
@@ -45,7 +50,7 @@
 .t-who img { border: 2px solid var(--yellow); border-radius: 50%; height: 84px; object-fit: cover; width: 84px; }
 .t-who h3 { font-size: 1.12rem; }
 .t-who p { color: #9a9a9a; font-size: .9rem; }
-.t-res { color: var(--yellow); font-family: Archivo, sans-serif; font-size: clamp(2rem, 3.6vw, 2.7rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 22px; }
+.t-res { color: var(--yellow); font-family: Poppins, Arial, sans-serif; font-size: clamp(2rem, 3.6vw, 2.7rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 22px; }
 .t-lab { color: #fff; font-weight: 700; margin-top: 4px; }
 .t-cli { color: #fff; font-size: .95rem; margin-top: 8px; }
 .t-quote { border-top: 1px solid var(--line); color: #b5b5b5; font-size: .95rem; line-height: 1.5; margin-top: 16px; padding-top: 14px; }
@@ -65,7 +70,7 @@
 .w-ok .logo { justify-content: center; }
 .w-tag { align-items: center; color: var(--yellow); display: inline-flex; font-size: .82rem; font-weight: 800; gap: 9px; letter-spacing: .08em; margin-top: 24px; text-transform: uppercase; }
 .w-tag i { background: var(--yellow); border-radius: 50%; height: 7px; width: 7px; }
-.w-title { font-family: Archivo, sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.17; margin: 12px auto 0; }
+.w-title { font-family: Poppins, Arial, sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.17; margin: 12px auto 0; }
 .w-title .hl { font-weight: 800; white-space: nowrap; }
 .w-sub { color: #d6d6d6; margin-top: 14px; }
 .w-date { align-items: center; background: #151515; border: 1px solid var(--line-2); border-radius: 999px; color: #fff; display: inline-flex; font-weight: 700; gap: 11px; margin-top: 20px; padding: 10px 20px; }
@@ -90,9 +95,9 @@
 .w-btn.w-btn--link { margin-top: 24px; }
 
 /* Tipografía: la misma que infoprotocol.io */
-.w-h1, .w-title, .w-test h2, .t-res { font-family: "Archivo Web", Archivo, "Helvetica Neue", Arial, sans-serif; }
+.w-h1, .w-title, .w-test h2, .t-res { font-family: Poppins, Arial, sans-serif; }
 .w-h1, .w-title, .w-test h2 { color: #fff; font-weight: 800; letter-spacing: -.035em; line-height: 1.18; }
-.w-h1 .hl, .w-title .hl, .w-test h2 .hl { background: var(--yellow); border-radius: 0; color: #fff; -webkit-text-fill-color: #fff; font-weight: 800; padding: 0 .14em .02em; text-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+.w-h1 .hl, .w-title .hl, .w-test h2 .hl { background: var(--yellow); border-radius: 0; color: #000; -webkit-text-fill-color: #000; font-weight: 800; padding: 0 .14em; text-shadow: none; }
 @media (max-width: 760px) { .w-h1 { font-size: min(7vw, 1.9rem); } }
 @media (min-width: 761px) {
   .w-h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); max-width: 31ch; }
@@ -110,11 +115,17 @@
 }
 
 /* Cápsula de alumnos, encima del titular */
-.w-cap { align-items: center; background: #141414; border: 1px solid rgba(255, 208, 0, .35); border-radius: 999px; display: inline-flex; gap: 9px; padding: 4px 16px 4px 5px; text-align: left; }
+.w-cap { align-items: center; background: #141414; border: 1px solid rgba(255, 208, 0, .35); border-radius: 999px; display: inline-flex; gap: 10px; justify-content: center; padding: 5px 16px 5px 6px; }
 .w-cap__faces { display: flex; }
 .w-cap__faces img { background: #111; border: 2px solid #141414; border-radius: 50%; box-sizing: border-box; height: 22px; object-fit: cover; width: 22px; }
 .w-cap__faces img + img { margin-left: -8px; }
-.w-cap__stars { display: flex; gap: 2px; margin-bottom: 2px; }
-.w-cap__stars svg { fill: var(--yellow); height: 12px; width: 12px; }
-.w-cap p { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+.w-cap p { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
 @media (min-width: 761px) { .w-cap__faces img { height: 26px; width: 26px; } }
+
+/* Poppins en toda la página */
+body, h1, h2, h3, button, input, select { font-family: Poppins, Arial, sans-serif; }
+.w-h1, .w-title, .w-test h2 { letter-spacing: -.035em; line-height: 1.26; }
+@media (max-width: 760px) { .w-h1 { font-size: min(6.2vw, 1.7rem); } }
+@media (min-width: 761px) { .w-h1 { font-size: calc(var(--v) * .0525); } }
+.w-h1 .hl, .w-title .hl, .w-test h2 .hl { background: linear-gradient(transparent 14%, #FFD000 14%, #FFD000 93%, transparent 93%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.t-res { letter-spacing: -.02em; }
