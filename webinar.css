@@ -132,3 +132,5 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .w-form .w-btn { margin-top: 4px; }
 .w-test { background: #000; padding-top: 20px; }
 .w-form .w-small a { white-space: nowrap; }
+.t-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 20px; }
+.t-row p { margin: 0; }
