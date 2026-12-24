@@ -128,3 +128,7 @@ body, h1, h2, h3, button, input, select { font-family: Poppins, Arial, sans-seri
 .t-res { letter-spacing: -.02em; }
 h1, h2, h3, strong, b { font-weight: 600; }
 .w-test .w-form { margin: 28px auto 0; width: min(540px, 100%); }
+.w-form .w-small { margin: 0; }
+.w-form .w-btn { margin-top: 4px; }
+.w-test { background: #000; padding-top: 20px; }
+.w-form .w-small a { white-space: nowrap; }
