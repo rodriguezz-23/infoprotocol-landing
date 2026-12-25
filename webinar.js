@@ -51,13 +51,15 @@
 
   /* ---------- Vídeo ---------- */
   var vid = d.getElementById("video");
+  // Fuera de infoprotocol.io se usa el vídeo de prueba mientras no haya VSL.
+  var videoId = W.videoId || (live ? "" : W.demoVideoId);
   if (vid) {
-    if (W.videoId) {
-      ["https://fast.wistia.com/player.js", "https://fast.wistia.com/embed/" + W.videoId + ".js"].forEach(function (src, i) {
+    if (videoId) {
+      ["https://fast.wistia.com/player.js", "https://fast.wistia.com/embed/" + videoId + ".js"].forEach(function (src, i) {
         var s = d.createElement("script"); s.src = src; s.async = true; if (i) s.type = "module"; d.head.appendChild(s);
       });
       var p = d.createElement("wistia-player");
-      p.setAttribute("media-id", W.videoId); p.setAttribute("aspect", "1.7777777777777777");
+      p.setAttribute("media-id", videoId); p.setAttribute("aspect", "1.7777777777777777");
       vid.appendChild(p); vid.hidden = false;
     } else if (!live) {
       vid.classList.add("w-video--draft");
