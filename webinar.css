@@ -67,7 +67,6 @@
 .w-tag i { background: var(--yellow); border-radius: 50%; height: 7px; width: 7px; }
 .w-title { font-family: Poppins, Arial, sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.17; margin: 12px auto 0; }
 .w-title .hl { font-weight: 600; white-space: nowrap; }
-.w-sub { color: #d6d6d6; margin-top: 14px; }
 .w-date { align-items: center; background: #151515; border: 1px solid var(--line-2); border-radius: 999px; color: #fff; display: inline-flex; font-weight: 600; gap: 11px; margin-top: 20px; padding: 10px 20px; }
 .w-ok .btn { margin-top: 26px; }
 .w-draft { color: #a3a3a3; font-size: .9rem; margin-top: 12px; }
@@ -100,7 +99,7 @@
 /* Ordenador: mismas proporciones que infoprotocol.io.
    --v es el ancho del vídeo; el titular ocupa ese mismo ancho y todo cabe en la primera pantalla. */
 @media (min-width: 761px) {
-  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 306px) * 1.78))); }
+  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 342px) * 1.78))); }
   .w-hero { padding-top: 14px; }
   .w-bar { font-size: 1.02rem; padding: 8px 14px; }
   .w-h1 { font-size: calc(var(--v) * .0575); line-height: 1.17; margin-top: 13px; max-width: calc(var(--v) + 40px); }
@@ -140,3 +139,5 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .w-video--empty { align-items: center; display: flex; justify-content: center; }
 .w-video__play { align-items: center; aspect-ratio: 25 / 16; background: var(--yellow); border-radius: 8px; display: flex; justify-content: center; min-width: 76px; width: 16%; }
 .w-video__play svg { fill: #000; width: 34%; }
+.w-sub { color: #d6d6d6; font-size: clamp(.95rem, .85rem + .4vw, 1.15rem); line-height: 1.4; margin: 12px 0 0; text-wrap: balance; }
+.w-in .w-video { margin-top: 16px; }
