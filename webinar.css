@@ -99,7 +99,7 @@
 /* Ordenador: mismas proporciones que infoprotocol.io.
    --v es el ancho del vídeo; el titular ocupa ese mismo ancho y todo cabe en la primera pantalla. */
 @media (min-width: 761px) {
-  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 306px) * 1.78))); }
+  .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 342px) * 1.78))); }
   .w-hero { padding-top: 14px; }
   .w-bar { font-size: 1.02rem; padding: 8px 14px; }
   .w-h1 { font-size: calc(var(--v) * .0575); line-height: 1.17; margin-top: 13px; max-width: calc(var(--v) + 40px); }
@@ -141,28 +141,3 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .w-video__play svg { fill: #000; width: 34%; }
 .w-sub { color: #d6d6d6; font-size: clamp(.95rem, .85rem + .4vw, 1.15rem); line-height: 1.4; margin: 12px 0 0; text-wrap: balance; }
 .w-in .w-video { margin-top: 16px; }
-
-/* ---------- Tamaños de texto: la misma escala que infoprotocol.io ----------
-   titular 1.45–2.1rem · sección 2.7rem · tarjeta 1.25rem · texto .98rem · botón 1.08rem · nota .82rem */
-.w-bar { font-size: .95rem; }
-.w-cap p { font-size: .8rem; }
-.w-h1 { font-size: clamp(1.45rem, 2.2vw, 2.1rem); line-height: 1.22; max-width: 36ch; }
-.w-sub { font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.45; }
-.wf input, .wf select { font-size: 16px; }
-.w-btn { font-size: 1.08rem; }
-.w-small { font-size: .82rem; }
-.w-test h2, .w-title { font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1.2; }
-.t-who h3 { font-size: 1.25rem; }
-.t-who p, .t-cli, .t-lab { font-size: .98rem; }
-.t-res { font-size: 2.5rem; }
-.w-foot .footer__legal { font-size: .74rem !important; }
-.w-ck p, .w-ck button, .w-link { font-size: .82rem; }
-@media (max-width: 760px) {
-  .w-bar { font-size: .92rem; }
-  .w-cap p { font-size: .75rem; }
-  .w-h1 { font-size: min(5.9vw, 1.4rem); max-width: 27ch; }
-  .w-sub { font-size: .95rem; line-height: 1.4; }
-  .w-test h2, .w-title { font-size: min(6.6vw, 1.6rem); }
-  .t-who p, .t-cli, .t-lab { font-size: .92rem; }
-  .t-res { font-size: 2rem; }
-}
