@@ -51,8 +51,7 @@
 
   /* ---------- Vídeo ---------- */
   var vid = d.getElementById("video");
-  // Fuera de infoprotocol.io se usa el vídeo de prueba mientras no haya VSL.
-  var videoId = W.videoId || (live ? "" : W.demoVideoId);
+  var videoId = W.videoId;
   if (vid) {
     if (videoId) {
       ["https://fast.wistia.com/player.js", "https://fast.wistia.com/embed/" + videoId + ".js"].forEach(function (src, i) {
@@ -61,9 +60,10 @@
       var p = d.createElement("wistia-player");
       p.setAttribute("media-id", videoId); p.setAttribute("aspect", "1.7777777777777777");
       vid.appendChild(p); vid.hidden = false;
-    } else if (!live) {
-      vid.classList.add("w-video--draft");
-      vid.textContent = "Aquí va tu VSL";
+    } else {
+      // Sin vídeo todavía: solo el recuadro del reproductor.
+      vid.classList.add("w-video--empty");
+      vid.innerHTML = '<span class="w-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17L20 12z"/></svg></span>';
       vid.hidden = false;
     }
   }

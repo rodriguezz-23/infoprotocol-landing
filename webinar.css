@@ -11,7 +11,6 @@
 .w-video { aspect-ratio: 16 / 9; background: #0b0b0b; border: 1px solid rgba(255, 208, 0, .35); border-radius: 18px; box-shadow: 0 30px 110px rgba(255, 208, 0, .12); margin-top: 26px; overflow: hidden; width: min(760px, 100%); }
 .w-video[hidden] { display: none; }
 .w-video wistia-player { display: block; height: 100%; width: 100%; }
-.w-video--draft { align-items: center; color: #8f8f8f; display: flex; font-weight: 600; justify-content: center; }
 
 /* Formulario */
 .w-form { display: grid; gap: 12px; margin-top: 24px; scroll-margin-top: 70px; text-align: left; width: min(600px, 100%); }
@@ -138,3 +137,6 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .t-msg { background: #000; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; flex: 1; margin: 18px -12px 0; overflow: hidden; padding: 6px 4px; }
 .t-msg img { border-radius: 0; display: block; height: auto; width: 100%; }
 .w-form .w-btn { margin-top: 8px; }
+.w-video--empty { align-items: center; display: flex; justify-content: center; }
+.w-video__play { align-items: center; aspect-ratio: 25 / 16; background: var(--yellow); border-radius: 8px; display: flex; justify-content: center; min-width: 76px; width: 16%; }
+.w-video__play svg { fill: #000; width: 34%; }
