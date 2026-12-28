@@ -7,6 +7,19 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  /* ---------- Bandera: el emoji del móvil o Mac (en iPhone, el de Apple).
+     Windows no tiene emojis de banderas, así que ahí se queda el dibujo. ---------- */
+  if (!/Windows/i.test(navigator.userAgent)) {
+    all(".w-flag").forEach(function (svg) {
+      var s = d.createElement("span");
+      s.className = "w-emoji";
+      s.setAttribute("role", "img");
+      s.setAttribute("aria-label", "Bandera de España");
+      s.textContent = "\uD83C\uDDEA\uD83C\uDDF8";
+      svg.replaceWith(s);
+    });
+  }
+
   /* ---------- Formularios: el mismo, repetido ---------- */
   var first = d.getElementById("registro");
   all("[data-form]").forEach(function (box) {

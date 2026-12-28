@@ -141,3 +141,6 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .w-video__play svg { fill: #000; width: 34%; }
 .w-sub { color: #d6d6d6; font-size: clamp(.95rem, .85rem + .4vw, 1.15rem); line-height: 1.4; margin: 12px 0 0; text-wrap: balance; }
 .w-in .w-video { margin-top: 16px; }
+.w-emoji, .wf__flag { font-family: "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+.w-emoji { flex: none; font-size: 1.35em; letter-spacing: 0; line-height: 1; }
+.wf__flag .w-emoji { font-size: 25px; }
