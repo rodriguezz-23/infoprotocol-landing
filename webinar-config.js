@@ -12,8 +12,8 @@ window.WEBINAR = {
   // ID del vídeo de Wistia que explica qué pasa al registrarse. Vacío = solo se ve el recuadro.
   videoId: "",
 
-  // ID del vídeo de Wistia de /post-registro. Vacío = solo se ve el recuadro.
-  videoPostRegistro: "",
+  // ID del vídeo de Wistia de /confirmacion-webinar. Vacío = solo se ve el recuadro.
+  videoConfirmacion: "",
 
   // Webhook de Zapier SOLO para registros del webinar.
   // Vacío = en infoprotocol.io el formulario avisa de que el registro no está abierto.

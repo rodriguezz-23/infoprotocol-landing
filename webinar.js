@@ -39,7 +39,7 @@
   }
   function goThanks(nombre) {
     var n = firstName(nombre);
-    location.href = "/post-registro" + (n ? "?nombre=" + encodeURIComponent(n) : "");
+    location.href = "/confirmacion-webinar" + (n ? "?nombre=" + encodeURIComponent(n) : "");
   }
   var hi = d.querySelector("[data-saludo]");
   if (hi) {
