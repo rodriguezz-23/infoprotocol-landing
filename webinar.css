@@ -233,3 +233,11 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .pr-in .pr-wa { margin-top: 18px; max-width: none; min-height: 74px; width: 100%; }
 .pr-tests { text-align: center; }
 @media (min-width: 761px) { .pr-in .pr-wa { margin-top: 20px; width: min(540px, var(--v)); } }
+.pr-box { border-radius: 15px; box-shadow: 0 0 60px -8px rgba(37, 211, 102, .5); box-sizing: border-box; color: #fff; display: block; margin: 20px auto 0; max-width: 540px; text-decoration: none; transition: transform .25s; width: 100%; }
+.pr-box:hover { transform: translateY(-2px); }
+.pr-box[hidden] { display: none; }
+.pr-box .pr-wa { border-radius: 15px 15px 0 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); margin: 0; max-width: none; transform: none; width: 100%; }
+.pr-gift { align-items: center; background: #0f1f16; border: 2px solid #25D366; border-radius: 0 0 15px 15px; border-top: 0; box-sizing: border-box; display: flex; font-size: 14.5px; font-weight: 500; gap: 13px; justify-content: center; line-height: 1.38; padding: 13px 12px; text-align: left; }
+.pr-gift b { color: #FFD000; display: block; font-weight: 600; }
+@media (min-width: 761px) { .pr-in .pr-box { width: min(540px, var(--v)); } }
+.pr-in .pr-box .pr-wa { margin: 0; width: 100%; }
