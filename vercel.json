@@ -3,7 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/politica-de-privacidad", "destination": "/privacidad", "permanent": true },
-    { "source": "/cookies", "destination": "/privacidad", "permanent": false }
+    { "source": "/cookies", "destination": "/privacidad", "permanent": false },
+    { "source": "/politicas", "destination": "/privacidad", "permanent": false },
+    { "source": "/terminos", "destination": "/privacidad", "permanent": false }
   ],
   "headers": [
     {
