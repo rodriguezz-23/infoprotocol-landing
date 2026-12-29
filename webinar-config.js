@@ -7,7 +7,7 @@ window.WEBINAR = {
   date: "2027-01-21T19:00:00+01:00",
 
   // Texto de la fecha tal y como se ve en la web.
-  dateText: "Jueves 21 de Enero | 7:00 PM",
+  dateText: "Jueves 21 de Enero | 19:00",
 
   // ID del vídeo de Wistia que explica qué pasa al registrarse. Vacío = solo se ve el recuadro.
   videoId: "",

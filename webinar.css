@@ -224,3 +224,7 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .pr-end { box-sizing: border-box; margin: 0 auto; max-width: 820px; padding: 0 16px 72px; text-align: center; }
 @media (min-width: 800px) { .pr-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .pr-video { width: min(780px, max(520px, calc((100svh - 372px) * 1.78))); } }
+
+/* Bandera junto a la hora en el botón */
+.w-form .w-btn small .w-emoji { font-size: 1.2em; vertical-align: -.1em; }
+.w-form .w-btn small .w-flag { border-radius: 2px; box-shadow: 0 0 0 1px #000; display: inline-block; height: 12px; margin-left: 3px; vertical-align: -.1em; width: 18px; }
