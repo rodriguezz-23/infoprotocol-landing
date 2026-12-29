@@ -199,7 +199,7 @@ h1, h2, h3, strong, b { font-weight: 600; }
 
 /* ---------- Página de después del registro (/confirmacion-webinar) ---------- */
 .pr-wa__t { display: block; text-align: center; }
-.pr-tests .pr-wa { margin-top: 32px; }
+
 .pr-play { align-items: center; aspect-ratio: 25 / 16; background: #FFD000; border-radius: 8px; display: flex; justify-content: center; min-width: 76px; width: 16%; }
 .pr-play svg { display: block; fill: #000; width: 34%; }
 .pr-wa { align-items: center; background: #25D366; border-radius: 14px; box-shadow: 0 0 60px -8px rgba(37, 211, 102, .55), inset 0 1px 0 rgba(255, 255, 255, .45); box-sizing: border-box; color: #000; display: flex; font-size: clamp(18px, calc(16.4px + .45vw), 22px); font-weight: 600; gap: 12px; justify-content: center; letter-spacing: -.02em; line-height: 1.2; margin: 24px auto 0; max-width: 540px; min-height: 74px; padding: 14px 18px; text-decoration: none; transition: transform .25s; }
@@ -239,3 +239,5 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .pr-gift b { color: #FFD000; display: block; font-weight: 600; }
 @media (min-width: 761px) { .pr-in .pr-box { width: min(540px, var(--v)); } }
 .pr-in .pr-box .pr-wa { margin: 0; width: 100%; }
+.pr-tests .pr-box { margin-top: 32px; }
+.pr-end .pr-box { margin-top: 0; }
