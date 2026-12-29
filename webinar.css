@@ -193,3 +193,6 @@ h1, h2, h3, strong, b { font-weight: 600; }
   .w-bio { align-items: center; display: grid; gap: 56px; grid-template-columns: 320px 1fr; max-width: 1080px; padding: 48px 20px 88px; text-align: left; }
   .w-bio-photo { margin: 0; width: 320px; }
 }
+
+/* El titular corta siempre en la "y"; en móvil la frase amarilla va en dos líneas */
+@media (min-width: 761px) { .w-br { display: none; } }
