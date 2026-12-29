@@ -93,6 +93,7 @@
     el.prefijo.addEventListener("change", function () {
       var o = el.prefijo.options[el.prefijo.selectedIndex];
       if (o.value === "+34") flag.innerHTML = es; else flag.textContent = o.text.split(" ")[0];
+      form.querySelector(".wf__code").textContent = o.value.trim();
     });
     function mark(name, ok) {
       el[name].closest(".wf").classList.toggle("is-bad", !ok);

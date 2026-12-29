@@ -144,3 +144,25 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .w-emoji, .wf__flag { font-family: "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
 .w-emoji { flex: none; font-size: 1.35em; letter-spacing: 0; line-height: 1; }
 .wf__flag .w-emoji { font-size: 25px; }
+
+/* ---------- Formulario en tarjeta blanca ---------- */
+.w-form { background: #fff; border-radius: 22px; gap: 12px; padding: 18px; }
+.wf input { background: #fff; border: 1.5px solid #d9d9de; border-radius: 13px; color: #111; padding: 0 16px; }
+.wf input::placeholder { color: #74747e; }
+.wf input:focus { border-color: #111; box-shadow: 0 0 0 3px rgba(255, 208, 0, .55); }
+.wf--tel { display: grid; gap: 0 10px; grid-template-columns: 124px 1fr; }
+.wf--tel input { padding-left: 16px; }
+.wf--tel em { grid-column: 1 / -1; }
+.wf__pre { border: 1.5px solid #d9d9de; border-radius: 13px; color: #111; font-size: 17px; gap: 7px; padding: 0 12px; position: relative; width: auto; }
+.wf__pre:focus-within { border-color: #111; box-shadow: 0 0 0 3px rgba(255, 208, 0, .55); outline: 0; }
+.wf__flag { font-size: 21px; width: 25px; }
+.wf__flag .w-emoji { font-size: 21px; }
+.wf__chev { fill: none; height: 8px; margin-left: auto; stroke: #55555f; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; width: 12px; }
+.wf em, .w-form__fail { color: #c22727; }
+.wf.is-bad input { border-color: #d93636; }
+.w-form .w-btn { background: linear-gradient(#FFDC3D, #FFD000 55%, #F2BE00); border-radius: 15px; box-shadow: 0 10px 28px rgba(242, 190, 0, .42); line-height: 1.25; margin-top: 0; min-height: 74px; }
+.w-form .w-btn strong { display: block; font-size: clamp(1.15rem, 1rem + .6vw, 1.3rem); }
+.w-form .w-btn small { display: block; font-size: .86rem; font-weight: 500; letter-spacing: 0; margin-top: 3px; }
+.w-form .w-small { color: #6b6b76; font-size: .78rem; line-height: 1.5; padding: 2px 6px 0; }
+.w-form .w-small a { color: #4a4a55; white-space: normal; }
+@media (max-width: 360px) { .wf--tel { grid-template-columns: 112px 1fr; } }
