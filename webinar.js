@@ -118,7 +118,7 @@
       }
       if (!W.webhook) {
         // Vista previa: deja probar el recorrido sin enviar nada.
-        if (!live) location.href = "/webinar-gracias";
+        if (!live) location.href = "/post-registro";
         else fail.textContent = "El registro todavía no está abierto. Vuelve en unos días.";
         return;
       }
@@ -136,7 +136,7 @@
         if (finished) return;
         finished = true;
         if (window.fbq) window.fbq("track", "Lead", { content_name: "Registro webinar" }, { eventID: id });
-        setTimeout(function () { location.href = "/webinar-gracias"; }, window.fbq ? 400 : 0);
+        setTimeout(function () { location.href = "/post-registro"; }, window.fbq ? 400 : 0);
       }
       fetch(W.webhook, { method: "POST", mode: "no-cors", body: body, keepalive: true }).then(done, function () {
         if (finished) return;
@@ -167,11 +167,19 @@
   }
 
   /* ---------- Página de después del registro ---------- */
-  var wa = d.getElementById("whatsapp");
-  if (wa) {
-    if (W.whatsappUrl) { wa.href = W.whatsappUrl; wa.hidden = false; }
-    else if (!live) { wa.hidden = false; wa.removeAttribute("href"); d.getElementById("waDraft").hidden = false; }
-  }
+  all("[data-wa]").forEach(function (a) {
+    if (W.whatsappUrl) a.href = W.whatsappUrl;
+    else if (live) a.hidden = true;
+  });
+  if (!W.whatsappUrl && !live) all("[data-wa-draft]").forEach(function (p) { p.hidden = false; });
+  all("[data-gcal]").forEach(function (a) {
+    var ini = new Date(W.date), fin = new Date(+ini + W.durationMin * 60000);
+    var z = function (t) { return t.toISOString().replace(/[-:]|\.\d{3}/g, ""); };
+    a.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+      action: "TEMPLATE", text: "Clase gratuita en directo - Info Protocol", dates: z(ini) + "/" + z(fin),
+      details: "El enlace para entrar llega por el grupo de WhatsApp." + (W.whatsappUrl ? "\n" + W.whatsappUrl : "")
+    });
+  });
   var y = d.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

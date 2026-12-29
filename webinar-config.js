@@ -6,6 +6,9 @@ window.WEBINAR = {
   // Ejemplo: "2027-01-14T19:00:00+01:00". Se manda a Zapier con cada registro.
   date: "2027-01-21T19:00:00+01:00",
 
+  // Duración en minutos para el calendario. Si cambias la fecha o la duración, cambia también clase-en-directo.ics.
+  durationMin: 90,
+
   // Texto de la fecha tal y como se ve en la web.
   dateText: "Jueves 21 de Enero | 7:00 PM",
 
