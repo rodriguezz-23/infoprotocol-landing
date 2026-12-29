@@ -242,3 +242,9 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .pr-in .pr-box .pr-wa { margin: 0; width: 100%; }
 .pr-tests .pr-box { margin-top: 32px; }
 .pr-end .pr-box { margin-top: 0; }
+
+/* Formulario debajo de "Quién soy" */
+.w-bio { padding-bottom: 0; }
+.w-bio-form { padding-bottom: 64px; }
+.w-bio-form .w-form { margin: 40px auto 0; width: min(540px, 100%); }
+@media (min-width: 900px) { .w-bio-form { padding-bottom: 88px; } .w-bio-form .w-form { margin-top: 56px; } }
