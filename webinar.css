@@ -185,10 +185,12 @@ h1, h2, h3, strong, b { font-weight: 600; }
 
 /* Quién soy */
 .w-bio { margin: 0 auto; max-width: 672px; padding: 20px 16px 64px; text-align: center; }
-.w-bio-img { aspect-ratio: 3 / 4; border: 1px solid rgba(255, 208, 0, .35); border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(255, 208, 0, .55); box-sizing: border-box; display: block; height: auto; margin: 0 auto 40px; max-width: 340px; object-fit: cover; width: 100%; }
+.w-bio-photo { aspect-ratio: 1; margin: 0 auto 28px; position: relative; width: 210px; }
+.w-bio-photo img { border: 3px solid #FFD000; border-radius: 50%; box-shadow: 0 0 44px -6px rgba(255, 208, 0, .5); box-sizing: border-box; display: block; height: 100%; object-fit: cover; width: 100%; }
+.w-bio-check { bottom: 3%; height: 24%; position: absolute; right: 3%; width: 24%; }
 .w-bio p { color: #c4c4c4; font-size: clamp(1rem, .93rem + .35vw, 1.17rem); line-height: 1.65; margin: 18px 0 0; text-wrap: pretty; }
 .w-bio strong { color: #fff; font-weight: 600; }
 @media (min-width: 800px) {
-  .w-bio { align-items: center; display: grid; gap: 48px; grid-template-columns: 340px 1fr; max-width: 1080px; padding: 48px 20px 88px; text-align: left; }
-  .w-bio-img { margin: 0; }
+  .w-bio { align-items: center; display: grid; gap: 56px; grid-template-columns: 320px 1fr; max-width: 1080px; padding: 48px 20px 88px; text-align: left; }
+  .w-bio-photo { margin: 0; width: 320px; }
 }
