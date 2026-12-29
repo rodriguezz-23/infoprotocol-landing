@@ -6,14 +6,14 @@ window.WEBINAR = {
   // Ejemplo: "2027-01-14T19:00:00+01:00". Se manda a Zapier con cada registro.
   date: "2027-01-21T19:00:00+01:00",
 
-  // Duración en minutos para el calendario. Si cambias la fecha o la duración, cambia también clase-en-directo.ics.
-  durationMin: 90,
-
   // Texto de la fecha tal y como se ve en la web.
   dateText: "Jueves 21 de Enero | 7:00 PM",
 
   // ID del vídeo de Wistia que explica qué pasa al registrarse. Vacío = solo se ve el recuadro.
   videoId: "",
+
+  // ID del vídeo de Wistia de /post-registro. Vacío = solo se ve el recuadro.
+  videoPostRegistro: "",
 
   // Webhook de Zapier SOLO para registros del webinar.
   // Vacío = en infoprotocol.io el formulario avisa de que el registro no está abierto.

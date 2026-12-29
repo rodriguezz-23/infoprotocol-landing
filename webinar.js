@@ -63,8 +63,8 @@
   });
 
   /* ---------- Vídeo ---------- */
-  var vid = d.getElementById("video");
-  var videoId = W.videoId;
+  var vid = d.getElementById("video") || d.querySelector("[data-video]");
+  var videoId = vid && W[vid.getAttribute("data-video") || "videoId"];
   if (vid) {
     if (videoId) {
       ["https://fast.wistia.com/player.js", "https://fast.wistia.com/embed/" + videoId + ".js"].forEach(function (src, i) {
@@ -72,8 +72,8 @@
       });
       var p = d.createElement("wistia-player");
       p.setAttribute("media-id", videoId); p.setAttribute("aspect", "1.7777777777777777");
-      vid.appendChild(p); vid.hidden = false;
-    } else {
+      vid.textContent = ""; vid.appendChild(p); vid.hidden = false;
+    } else if (vid.id === "video") {
       // Sin vídeo todavía: solo el recuadro del reproductor.
       vid.classList.add("w-video--empty");
       vid.innerHTML = '<span class="w-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17L20 12z"/></svg></span>';
@@ -172,12 +172,18 @@
     else if (live) a.hidden = true;
   });
   if (!W.whatsappUrl && !live) all("[data-wa-draft]").forEach(function (p) { p.hidden = false; });
-  all("[data-gcal]").forEach(function (a) {
-    var ini = new Date(W.date), fin = new Date(+ini + W.durationMin * 60000);
-    var z = function (t) { return t.toISOString().replace(/[-:]|\.\d{3}/g, ""); };
-    a.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
-      action: "TEMPLATE", text: "Clase gratuita en directo - Info Protocol", dates: z(ini) + "/" + z(fin),
-      details: "El enlace para entrar llega por el grupo de WhatsApp." + (W.whatsappUrl ? "\n" + W.whatsappUrl : "")
+  // Testimonios: YouTube solo se carga al pulsar, para que la página abra rápido.
+  all("[data-yt]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = d.createElement("iframe"), box = d.createElement("div");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.className = "pr-yt";
+      box.appendChild(f);
+      b.replaceWith(box);
     });
   });
   var y = d.getElementById("year");
