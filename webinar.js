@@ -31,6 +31,27 @@
   /* ---------- Fecha ---------- */
   all("[data-date]").forEach(function (el) { el.textContent = W.dateText; });
 
+  /* ---------- Nombre: llega en la dirección (?nombre=) y se quita de ella antes de
+     cargar el píxel, para no mandarle datos personales a Meta. ---------- */
+  function firstName(t) {
+    var n = (t || "").trim().split(/\s+/)[0].replace(/[^\p{L}'’-]/gu, "").slice(0, 20);
+    return n.length < 2 ? "" : n.charAt(0).toLocaleUpperCase("es") + n.slice(1).toLocaleLowerCase("es");
+  }
+  function goThanks(nombre) {
+    var n = firstName(nombre);
+    location.href = "/post-registro" + (n ? "?nombre=" + encodeURIComponent(n) : "");
+  }
+  var hi = d.querySelector("[data-saludo]");
+  if (hi) {
+    var u = new URL(location.href), n = firstName(u.searchParams.get("nombre"));
+    try { if (n) sessionStorage.setItem("ip_nombre", n); else n = firstName(sessionStorage.getItem("ip_nombre")); } catch (e) {}
+    if (u.searchParams.has("nombre")) {
+      u.searchParams.delete("nombre");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+    if (n) hi.textContent = n + ", te falta";
+  }
+
   /* ---------- Píxel: solo con cookies aceptadas y en el dominio real ---------- */
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   function loadPixel() {
@@ -118,7 +139,7 @@
       }
       if (!W.webhook) {
         // Vista previa: deja probar el recorrido sin enviar nada.
-        if (!live) location.href = "/post-registro";
+        if (!live) goThanks(nombre);
         else fail.textContent = "El registro todavía no está abierto. Vuelve en unos días.";
         return;
       }
@@ -136,7 +157,7 @@
         if (finished) return;
         finished = true;
         if (window.fbq) window.fbq("track", "Lead", { content_name: "Registro webinar" }, { eventID: id });
-        setTimeout(function () { location.href = "/post-registro"; }, window.fbq ? 400 : 0);
+        setTimeout(function () { goThanks(nombre); }, window.fbq ? 400 : 0);
       }
       fetch(W.webhook, { method: "POST", mode: "no-cors", body: body, keepalive: true }).then(done, function () {
         if (finished) return;
