@@ -22,4 +22,23 @@ window.WEBINAR = {
   // Píxel de Meta. Solo se carga en infoprotocol.io y si aceptan las cookies.
   metaPixelId: "1510463840973579",
 
+  // Carrusel de casos de éxito: capturas de /assets/cases/ (las cortas van juntas en una tarjeta).
+  proofs: [
+    ["samuel-1cliente"],
+    ["nahuel-1cliente"],
+    ["samuel-10k", "samuel-600"],
+    ["saul-2cliente"],
+    ["eyuel-3cliente"],
+    ["nahuel-2fichaje"],
+    ["samuel-adsense"],
+    ["hugo-6k", "hugo-pif"],
+    ["mario-contrato"],
+    ["saul-1cliente"],
+    ["nahuel-4k", "abde-8k", "abde-3k"],
+    ["samuel-2cliente"],
+    ["eyuel-5k", "eyuel-2cliente"],
+    ["nahuel-otro"],
+    ["samuel-zapier"],
+    ["saul-victoria"],
+  ]
 };

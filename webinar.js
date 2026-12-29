@@ -150,6 +150,22 @@
   // Al volver atrás en el navegador, el botón vuelve a estar activo.
   window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
 
+  /* ---------- Carrusel de casos de éxito: dos filas en movimiento ---------- */
+  var pr = d.getElementById("proofs");
+  if (pr) {
+    var list = W.proofs || [], half = Math.ceil(list.length / 2);
+    var cards = function (row, copy) {
+      return row.map(function (l) {
+        return '<div class="proof"' + (copy ? ' aria-hidden="true"' : "") + ">" + l.map(function (n) {
+          return '<img src="/assets/cases/' + n + '.jpg" alt="' + (copy ? "" : "Mensaje de un alumno en Discord") + '" loading="lazy" decoding="async">';
+        }).join("") + "</div>";
+      }).join("");
+    };
+    pr.innerHTML = [list.slice(0, half), list.slice(half)].map(function (row, r) {
+      return '<div class="proofs__row' + (r ? " proofs__row--rev" : "") + '"><div class="proofs__track">' + cards(row) + cards(row, true) + "</div></div>";
+    }).join("");
+  }
+
   /* ---------- Página de después del registro ---------- */
   var wa = d.getElementById("whatsapp");
   if (wa) {
