@@ -20,7 +20,7 @@ window.WEBINAR = {
   webhook: "",
 
   // Enlace de invitación al grupo de WhatsApp (página de después del registro).
-  whatsappUrl: "",
+  whatsappUrl: "https://chat.whatsapp.com/BQuZNlJygzA4GXX8EMwTEZ",
 
   // Píxel de Meta. Solo se carga en infoprotocol.io y si aceptan las cookies.
   metaPixelId: "1510463840973579",
