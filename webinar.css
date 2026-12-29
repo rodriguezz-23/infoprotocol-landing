@@ -181,5 +181,10 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .w-cases { padding: 0 0 64px; text-align: center; }
 .w-cases .proof { border-color: rgba(255, 208, 0, .28); }
 .w-cases .proofs:hover .proofs__track { animation-play-state: paused; }
-.w-cases .w-title { font-size: clamp(1.625rem, 1.125rem + 2vw, 2.3rem); margin-top: 0; }
+.w-cases .w-title, .w-bio .w-title { font-size: clamp(1.625rem, 1.125rem + 2vw, 2.3rem); margin-top: 0; }
 .w-cases .w-form { margin: 40px auto 0; width: min(540px, 100%); }
+
+/* Quién soy */
+.w-bio { margin: 0 auto; max-width: 672px; padding: 20px 16px 64px; text-align: center; }
+.w-bio p { color: #c4c4c4; font-size: clamp(1rem, .93rem + .35vw, 1.17rem); line-height: 1.65; margin: 18px 0 0; text-wrap: pretty; }
+.w-bio strong { color: #fff; font-weight: 600; }
