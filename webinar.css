@@ -186,7 +186,7 @@ h1, h2, h3, strong, b { font-weight: 600; }
 /* Quién soy */
 .w-bio { margin: 0 auto; max-width: 672px; padding: 20px 16px 64px; text-align: center; }
 .w-bio-photo { aspect-ratio: 1; margin: 0 auto 28px; position: relative; width: 210px; }
-.w-bio-photo img { border: 3px solid #FFD000; border-radius: 50%; box-shadow: 0 0 44px -6px rgba(255, 208, 0, .5); box-sizing: border-box; display: block; height: 100%; object-fit: cover; width: 100%; }
+.w-bio-photo img { border: 3px solid #FFD000; border-radius: 50%; box-shadow: 0 0 34px -6px rgba(255, 208, 0, .38); box-sizing: border-box; display: block; height: 100%; object-fit: cover; width: 100%; }
 .w-bio p { color: #c4c4c4; font-size: clamp(1rem, .93rem + .35vw, 1.17rem); line-height: 1.65; margin: 18px 0 0; text-wrap: pretty; }
 .w-bio strong { color: #fff; font-weight: 600; }
 @media (min-width: 800px) {
