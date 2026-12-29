@@ -204,7 +204,7 @@ h1, h2, h3, strong, b { font-weight: 600; }
 .pr-sub { color: #cfcfcf; font-size: clamp(16px, calc(14.6px + .4vw), 19.5px); line-height: 1.5; margin: 14px auto 0; max-width: 760px; text-wrap: balance; }
 .pr-wa__t { display: block; text-align: center; }
 .pr-h1 .pr-hl { white-space: nowrap; }
-.pr-wa__t small { display: block; font-size: .72em; font-weight: 500; letter-spacing: 0; margin-top: 3px; }
+.pr-tests .pr-wa { margin-top: 32px; }
 .pr-video { align-items: center; aspect-ratio: 16 / 9; background: #0b0b0b; border: 1px solid rgba(255, 208, 0, .35); border-radius: 18px; box-shadow: 0 30px 110px rgba(255, 208, 0, .12); box-sizing: border-box; display: flex; justify-content: center; margin: 24px auto 0; overflow: hidden; width: 100%; }
 .pr-video wistia-player { display: block; height: 100%; width: 100%; }
 .pr-play { align-items: center; aspect-ratio: 25 / 16; background: #FFD000; border-radius: 8px; display: flex; justify-content: center; min-width: 76px; width: 16%; }
