@@ -19,6 +19,33 @@
     if (any) store("ip_src", src);
   })();
   function source() { return read("ip_src") || {}; }
+  // Los UTM viajan de página en página: / -> /clase -> /confirmacion.
+  function goTo(path) {
+    var s = source(), p = new URLSearchParams();
+    KEYS.forEach(function (k) { if (s[k]) p.set(k, s[k]); });
+    var q = p.toString();
+    location.href = path + (q ? "?" + q : "");
+  }
+
+  /* ---------- Nombre en /confirmacion: "Rodrigo, sigue estos 3 pasos..." ----------
+     Sale del formulario de la home. Si llega en la dirección (redirección de Calendly o GHL)
+     se usa ese y se borra de ella antes de cargar el píxel, para no mandarle datos a Meta. */
+  (function () {
+    var u = new URL(location.href), name = "";
+    ["nombre", "invitee_first_name", "first_name", "invitee_full_name", "full_name", "name"].forEach(function (k) {
+      if (!name) name = (u.searchParams.get(k) || "").trim();
+    });
+    var had = false;
+    ["nombre", "invitee_first_name", "invitee_last_name", "first_name", "last_name", "invitee_full_name", "full_name", "name",
+      "invitee_email", "email", "phone", "text_reminder_number"].forEach(function (k) {
+      if (u.searchParams.has(k)) { u.searchParams.delete(k); had = true; }
+    });
+    if (had) history.replaceState(null, "", u.pathname + u.search + u.hash);
+    var hi = d.querySelector("[data-saludo]"), lead = read("ip_lead");
+    if (!hi) return;
+    name = (name || (lead && lead.nombre) || "").trim().split(/\s+/)[0].replace(/[^\p{L}'’-]/gu, "").slice(0, 20);
+    if (name.length > 1) hi.textContent = name.charAt(0).toLocaleUpperCase("es") + name.slice(1).toLocaleLowerCase("es") + ", sigue";
+  })();
 
   /* ---------- Píxel de Meta (solo en infoprotocol.io) ---------- */
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
@@ -76,7 +103,7 @@
     all("[data-open]").forEach(function (b) {
       b.addEventListener("click", function () {
         // Quien ya dejó sus datos entra directo a la clase.
-        if (read("ip_lead")) { location.href = "/clase"; return; }
+        if (read("ip_lead")) { goTo("/clase"); return; }
         d.documentElement.classList.add("is-pop");
         pop.showModal();
         el.nombre.focus();
@@ -120,7 +147,7 @@
       btn.disabled = true;
       btn.textContent = "Accediendo…";
       var went = false;
-      function go() { if (went) return; went = true; setTimeout(function () { location.href = "/clase"; }, window.fbq ? 400 : 0); }
+      function go() { if (went) return; went = true; setTimeout(function () { goTo("/clase"); }, window.fbq ? 400 : 0); }
       // En la vista previa se prueba el recorrido sin mandar nada a Zapier.
       if (!live) { go(); return; }
       var id = newId(), src = source();
@@ -161,7 +188,7 @@
       var m = e.data;
       if (m && m.event === "calendly.event_scheduled") {
         track("Schedule", { content_name: "Llamada de acceso" });
-        setTimeout(function () { location.href = "/confirmacion"; }, 600);
+        setTimeout(function () { goTo("/confirmacion"); }, 600);
       }
       if (m && m.event === "calendly.page_height" && m.payload) {
         var h = parseInt(m.payload.height, 10);
