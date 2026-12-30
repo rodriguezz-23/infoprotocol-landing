@@ -1,4 +1,4 @@
-/* Landing principal (/) y página de la clase (/clase). */
+/* Landing principal (/), página de la clase (/clase) y confirmación de la llamada (/confirmacion). */
 (function () {
   "use strict";
   var data = window.SITE, d = document, $ = function (id) { return d.getElementById(id); };
@@ -34,16 +34,21 @@
     track("PageView");
   }
 
-  /* ---------- Casos de éxito: una fila en movimiento ---------- */
-  var list = data.proofsHome || [];
-  function cards(copy) {
-    return list.map(function (l) {
+  /* ---------- Casos de éxito: una fila (o dos con data-filas="2") en movimiento ---------- */
+  var list = data.proofsHome || [], box = $("proofs");
+  function cards(row, copy) {
+    return row.map(function (l) {
       return '<div class="proof"' + (copy ? ' aria-hidden="true"' : "") + ">" + l.map(function (n) {
         return '<img src="/assets/cases/' + n + '.jpg" alt="' + (copy ? "" : "Mensaje de un alumno en Discord") + '" loading="lazy" decoding="async">';
       }).join("") + "</div>";
     }).join("");
   }
-  if ($("proofs")) $("proofs").innerHTML = '<div class="proofs__row"><div class="proofs__track" style="animation-duration:' + list.length * 8 + 's">' + cards() + cards(true) + "</div></div>";
+  if (box) {
+    var half = Math.ceil(list.length / 2);
+    box.innerHTML = (box.getAttribute("data-filas") === "2" ? [list.slice(0, half), list.slice(half)] : [list]).map(function (row, r) {
+      return '<div class="proofs__row' + (r ? " proofs__row--rev" : "") + '"><div class="proofs__track" style="animation-duration:' + row.length * 8 + 's">' + cards(row) + cards(row, true) + "</div></div>";
+    }).join("");
+  }
 
   /* ---------- Vídeo de Wistia ---------- */
   function player(box, attrs) {
