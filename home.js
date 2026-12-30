@@ -28,7 +28,7 @@
   }
 
   /* ---------- Nombre en /confirmacion: "Rodrigo, sigue estos 3 pasos..." ----------
-     Sale de los datos guardados del antiguo formulario. Si llega en la dirección (redirección de Calendly o GHL)
+     Sale del nombre que escriben en el calendario al reservar (ip_nombre, se guarda en /llamada). Si llega en la dirección (redirección de Calendly o GHL)
      se usa ese y se borra de ella antes de cargar el píxel, para no mandarle datos a Meta. */
   (function () {
     var u = new URL(location.href), name = "";
@@ -43,7 +43,7 @@
     if (had) history.replaceState(null, "", u.pathname + u.search + u.hash);
     var hi = d.querySelector("[data-saludo]"), lead = read("ip_lead");
     if (!hi) return;
-    name = (name || (lead && lead.nombre) || "").trim().split(/\s+/)[0].replace(/[^\p{L}'’-]/gu, "").slice(0, 20);
+    name = (name || read("ip_nombre") || (lead && lead.nombre) || "").trim().split(/\s+/)[0].replace(/[^\p{L}'’-]/gu, "").slice(0, 20);
     if (name.length > 1) hi.textContent = name.charAt(0).toLocaleUpperCase("es") + name.slice(1).toLocaleLowerCase("es") + ", sigue";
   })();
 
@@ -183,9 +183,21 @@
       // Script de GoHighLevel: ajusta el alto del calendario y lleva a /confirmacion al reservar.
       var js = d.createElement("script"); js.src = "https://link.msgsndr.com/js/form_embed.js"; d.body.appendChild(js);
     };
+    // El calendario avisa con los datos del contacto antes de reservar: solo se guarda el nombre, para saludar en /confirmacion.
+    var firstName = function (v, depth) {
+      if (typeof v === "string" && /^\s*[\[{]/.test(v)) { try { v = JSON.parse(v); } catch (e) { return ""; } }
+      if (!v || typeof v !== "object" || depth > 5) return "";
+      var n = v.first_name || v.firstName || v.full_name || v.fullName;
+      if (typeof n === "string" && n.trim()) return n.trim();
+      return Object.keys(v).reduce(function (f, k) { return f || firstName(v[k], depth + 1); }, "");
+    };
     window.addEventListener("message", function (e) {
       if (!frame || e.source !== frame.contentWindow || booked) return;
       var m = typeof e.data === "string" ? e.data : JSON.stringify(e.data || "");
+      if (m.indexOf("set-sticky-contacts") !== -1 || m.indexOf("msgsndr-booking-complete") !== -1) {
+        var n = firstName(e.data, 0);
+        if (n) store("ip_nombre", n);
+      }
       if (m.indexOf("msgsndr-booking-complete") === -1) return;
       booked = true;
       track("Schedule", { content_name: "Llamada de acceso" });
