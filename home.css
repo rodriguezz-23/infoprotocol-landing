@@ -45,7 +45,7 @@ a.h-btn { align-content: center; }
 .c-step .c-shot p, .c-step .c-shot strong { color: #1f1f1f; }
 .c-step .c-shot p { font-size: inherit; line-height: inherit; }
 .c-mail { align-items: flex-start; display: flex; gap: 12px; }
-.c-mail i { align-items: center; background: #FFD000; border-radius: 50%; color: #000; display: flex; flex: none; font-style: normal; font-weight: 600; height: 38px; justify-content: center; width: 38px; }
+.c-mail img { background: #000; border-radius: 50%; box-sizing: border-box; padding: 6px; display: block; flex: none; height: 42px; width: 42px; }
 .c-mail b { border: 2px dashed #F2BE00; border-radius: 9px; display: inline-block; font-weight: 600; margin: -3px 0 5px -8px; padding: 1px 7px; }
 .c-mail span { color: #5f6368; display: block; }
 .c-meet { display: grid; gap: 8px; }
