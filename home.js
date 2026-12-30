@@ -97,7 +97,6 @@
     var unlock = function () {
       open = true;
       all("[data-call]").forEach(function (b) { b.classList.remove("is-locked"); b.removeAttribute("aria-disabled"); });
-      all("[data-lock-note]").forEach(function (n) { n.hidden = true; });
     };
     all("[data-call]").forEach(function (b) {
       b.addEventListener("click", function (e) {
