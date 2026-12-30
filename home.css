@@ -74,3 +74,4 @@ html.is-pop { overflow: hidden; }
 #agenda .booking__cal { background: #fff; }
 #agenda .booking__cal iframe { height: 720px; }
 #agenda .booking__loading { color: #555; min-height: 300px; }
+@media (min-width: 900px) { #agenda .booking__cal iframe { margin-top: -44px; } }
