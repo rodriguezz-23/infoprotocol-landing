@@ -1,4 +1,4 @@
-/* Landing principal (/), página de la clase (/clase) y confirmación de la llamada (/confirmacion). */
+/* Landing principal con la VSL (/), calendario (/llamada) y confirmación de la llamada (/confirmacion). */
 (function () {
   "use strict";
   var data = window.SITE, d = document, $ = function (id) { return d.getElementById(id); };
@@ -9,7 +9,7 @@
   function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
 
   // Los enlaces antiguos a infoprotocol.io/#book van al calendario.
-  if ($("acceso") && location.hash === "#book") { location.replace("/clase" + location.search + "#agenda"); return; }
+  if ($("vsl") && location.hash === "#book") { location.replace("/llamada" + location.search); return; }
 
   /* ---------- Procedencia (UTM, fbclid...) ---------- */
   var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
@@ -19,7 +19,7 @@
     if (any) store("ip_src", src);
   })();
   function source() { return read("ip_src") || {}; }
-  // Los UTM viajan de página en página: / -> /clase -> /confirmacion.
+  // Los UTM viajan de página en página: / -> /llamada -> /confirmacion.
   function goTo(path) {
     var s = source(), p = new URLSearchParams();
     KEYS.forEach(function (k) { if (s[k]) p.set(k, s[k]); });
@@ -28,7 +28,7 @@
   }
 
   /* ---------- Nombre en /confirmacion: "Rodrigo, sigue estos 3 pasos..." ----------
-     Sale del formulario de la home. Si llega en la dirección (redirección de Calendly o GHL)
+     Sale de los datos guardados del antiguo formulario. Si llega en la dirección (redirección de Calendly o GHL)
      se usa ese y se borra de ella antes de cargar el píxel, para no mandarle datos a Meta. */
   (function () {
     var u = new URL(location.href), name = "";
@@ -88,87 +88,42 @@
     box.insertBefore(p, box.querySelector("button"));
   }
 
-  /* ---------- / : vista previa sin sonido y ventana de acceso ---------- */
-  var pop = $("acceso");
-  if (pop) {
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) window.addEventListener("load", function () {
-      player($("preview"), {
-        autoplay: "true", muted: "true", "silent-autoplay": "allow", "end-video-behavior": "loop",
-        "controls-visible-on-load": "false", "big-play-button": "false", "play-bar-control": "false", "play-pause-control": "false",
-        "volume-control": "false", "fullscreen-control": "false", "settings-control": "false", "playback-rate-control": "false",
-        "plays-inline": "true", "do-not-track": "true", "aria-hidden": "true", tabindex: "-1"
-      });
-    });
-    var form = $("accesoForm"), el = form.elements, btn = form.querySelector('[type="submit"]'), label = btn.innerHTML;
-    all("[data-open]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        // Quien ya dejó sus datos entra directo a la clase.
-        if (read("ip_lead")) { goTo("/clase"); return; }
-        d.documentElement.classList.add("is-pop");
-        pop.showModal();
-        el.nombre.focus();
-      });
-    });
-    pop.addEventListener("close", function () { d.documentElement.classList.remove("is-pop"); });
-    pop.addEventListener("mousedown", function (e) { if (e.target === pop) pop.close(); });
-    form.querySelector("[data-close]").addEventListener("click", function () { pop.close(); });
-
-    // Bandera y prefijo. Windows no tiene emojis de banderas: ahí se queda el dibujo de la española.
-    var flag = form.querySelector(".wf__flag");
-    if (!/Windows/i.test(navigator.userAgent)) flag.innerHTML = '<span class="w-emoji">\uD83C\uDDEA\uD83C\uDDF8</span>';
-    var es = flag.innerHTML;
-    el.prefijo.addEventListener("change", function () {
-      var o = el.prefijo.options[el.prefijo.selectedIndex];
-      if (o.value === "+34") flag.innerHTML = es; else flag.textContent = o.text.split(" ")[0];
-      form.querySelector(".wf__code").textContent = o.value.trim();
-    });
-
-    var mark = function (name, ok) {
-      el[name].closest(".wf").classList.toggle("is-bad", !ok);
-      el[name].setAttribute("aria-invalid", ok ? "false" : "true");
-      return ok;
+  /* ---------- / : la VSL desbloquea los botones ----------
+     Cuenta hasta dónde se ha visto el vídeo sin saltos: adelantar no desbloquea.
+     El avance se guarda, así que recargar la página no obliga a empezar de cero. */
+  var vsl = $("vsl");
+  if (vsl) {
+    var KEY = "ip_vsl_" + VIDEO, seen = read(KEY) || { t: 0, ok: false }, open = false;
+    var unlock = function () {
+      open = true;
+      all("[data-call]").forEach(function (b) { b.classList.remove("is-locked"); b.removeAttribute("aria-disabled"); });
+      all("[data-lock-note]").forEach(function (n) { n.hidden = true; });
     };
-    form.addEventListener("input", function (e) {
-      var f = e.target.closest(".wf");
-      if (f) { f.classList.remove("is-bad"); e.target.removeAttribute("aria-invalid"); }
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (btn.disabled) return;
-      var nombre = el.nombre.value.trim().replace(/\s+/g, " "), num = el.telefono.value.replace(/\D/g, "");
-      var email = el.email.value.trim().toLowerCase(), prefijo = el.prefijo.value.trim();
-      var ok = [
-        mark("nombre", nombre.length >= 2), mark("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)),
-        mark("telefono", num.length >= 6 && num.length <= 15), mark("acepto", el.acepto.checked)
-      ].every(Boolean);
-      if (!ok) { form.querySelector(".is-bad input").focus(); return; }
-
-      store("ip_lead", { nombre: nombre, telefono: prefijo + " " + num, email: email });
-      btn.disabled = true;
-      btn.textContent = "Accediendo…";
-      var went = false;
-      function go() { if (went) return; went = true; setTimeout(function () { goTo("/clase"); }, window.fbq ? 400 : 0); }
-      // En la vista previa se prueba el recorrido sin mandar nada a Zapier.
-      if (!live) { go(); return; }
-      var id = newId(), src = source();
-      track("Lead", { content_name: "Opt-in clase gratuita" }, id);
-      var body = new URLSearchParams({
-        event_id: id, nombre: nombre, telefono: prefijo + num, prefijo: prefijo, numero: num, email: email,
-        acepta_privacidad: "si", url: location.href, referrer: d.referrer || "", fecha: new Date().toISOString()
+    all("[data-call]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (open) goTo("/llamada"); else vsl.scrollIntoView({ behavior: "smooth", block: "center" });
       });
-      Object.keys(src).forEach(function (k) { body.append(k, src[k]); });
-      try { fetch(data.optinWebhook, { method: "POST", mode: "no-cors", body: body, keepalive: true }).then(go, go); } catch (err) { go(); }
-      setTimeout(go, 2500);
     });
-    // Al volver atrás en el navegador, el botón vuelve a estar activo.
-    window.addEventListener("pageshow", function (e) { if (e.persisted) { btn.disabled = false; btn.innerHTML = label; if (pop.open) pop.close(); } });
+    player(vsl, { "play-bar-control": "false", "playback-rate-control": "false", resumable: "true" });
+    if (seen.ok) unlock();
+    else {
+      var w = vsl.querySelector("wistia-player"), born = Date.now(), saved = seen.t;
+      var timer = setInterval(function () {
+        var t = Number(w.currentTime) || 0, total = Number(w.duration) || 0;
+        if (t > seen.t && t - seen.t < 8) seen.t = t;
+        if (total && seen.t >= total - 3) seen.ok = true;
+        if (seen.ok || seen.t - saved > 5) { saved = seen.t; store(KEY, seen); }
+        // Si el vídeo no llega a cargar (bloqueadores), el botón no se queda cerrado para siempre.
+        if (seen.ok || (!total && Date.now() - born > 60000)) { clearInterval(timer); unlock(); }
+      }, 500);
+    }
   }
 
-  /* ---------- /clase : vídeo y calendario ---------- */
-  if ($("clase")) player($("clase"), {});
+  /* ---------- /llamada : calendario ---------- */
   var cal = $("calendar");
   if (cal) {
-    // Datos del formulario y UTM, para no volver a pedirlos y saber de dónde viene cada llamada.
+    // Datos ya guardados (si los hay) y UTM, para saber de dónde viene cada llamada.
     var p = new URLSearchParams(), lead = read("ip_lead"), s = source(), frame, booked = false;
     if (lead) {
       var parts = lead.nombre.split(" ");
@@ -183,7 +138,7 @@
       if (frame) return;
       frame = d.createElement("iframe");
       frame.src = url;
-      frame.id = data.bookingUrl.split("/").pop() + "_clase";
+      frame.id = data.bookingUrl.split("/").pop() + "_llamada";
       frame.title = "Reserva tu llamada";
       frame.allow = "payment";
       frame.setAttribute("scrolling", "no");

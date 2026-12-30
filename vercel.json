@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/clase", "destination": "/", "permanent": false },
     { "source": "/webinar-gracias", "destination": "/confirmacion-webinar", "permanent": false },
     { "source": "/post-registro", "destination": "/confirmacion-webinar", "permanent": false },
     { "source": "/politica-de-privacidad", "destination": "/privacidad", "permanent": true },

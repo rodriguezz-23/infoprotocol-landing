@@ -2,14 +2,11 @@
  * INFOPROTOCOL: contenido editable de la landing.
  */
 window.SITE = {
-  // Calendario "Llamada de Acceso" de GoHighLevel (el del VSL), insertado en /clase.
+  // Calendario "Llamada de Acceso" de GoHighLevel (el del VSL), insertado en /llamada.
   bookingUrl: "https://api.leadconnectorhq.com/widget/booking/wrdb0evoTHWzMTlwe0hc",
 
   // ID del Píxel de Meta (solo números). Vacío = el píxel no se carga.
   metaPixelId: "1510463840973579",
-
-  // Webhook de Zapier que recibe los datos del opt-in.
-  optinWebhook: "https://hooks.zapier.com/hooks/catch/29494294/45lrcix/",
 
   // Casos de éxito: capturas en /assets/cases/.
   // Cada tarjeta es una lista de capturas. Las capturas cortas (solo texto)
@@ -38,7 +35,7 @@ window.SITE = {
     ["saul-victoria"],
   ],
 
-  // Landing principal y /clase: las capturas cortas van juntas en una tarjeta.
+  // Landing principal, /llamada y /confirmacion: las capturas cortas van juntas en una tarjeta.
   proofsHome: [
     ["samuel-1cliente"],
     ["samuel-10k", "samuel-600"],
