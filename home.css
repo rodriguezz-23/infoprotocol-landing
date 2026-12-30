@@ -11,8 +11,8 @@ a.h-btn { align-content: center; }
 .h-video button:hover .w-video__play { transform: scale(1.06); }
 .h-video button:focus-visible { outline: 3px solid #FFD000; outline-offset: -5px; }
 @media (min-width: 761px) {
-  .h-hero .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 368px) * 1.78))); }
-  .h-hero { padding-top: 20px; }
+  .h-hero { padding-top: 14px; }
+  .h-hero .h-btn { margin-top: 16px; }
 }
 
 .h-cta { padding-bottom: 30px; }
@@ -27,7 +27,7 @@ a.h-btn { align-content: center; }
 .h-grid { display: grid; gap: 18px; margin-top: 32px; }
 .h-card { background: #141414; border: 1px solid rgba(255, 208, 0, .28); border-radius: 20px; padding: 14px 14px 24px; }
 .h-card img { border-radius: 13px; display: block; height: auto; width: 100%; }
-.h-card h3 { color: #fff; font-size: clamp(1.12rem, 1rem + .5vw, 1.35rem); letter-spacing: -.02em; margin: 20px 0 0; }
+.h-card h3 { color: #fff; font-size: 1.12rem; letter-spacing: -.02em; margin: 20px 0 0; }
 .h-card p { color: #c4c4c4; font-size: clamp(.95rem, .9rem + .2vw, 1.05rem); line-height: 1.6; margin: 10px auto 0; max-width: 46ch; text-wrap: pretty; }
 @media (min-width: 761px) { .h-grid { grid-template-columns: 1fr 1fr; } }
 
@@ -54,4 +54,3 @@ html.is-pop { overflow: hidden; }
 .w-btn.h-btn { background: linear-gradient(#FFDC3D, #FFD000 55%, #F2BE00); border-radius: 15px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 5px 14px rgba(222, 165, 0, .36); max-width: 100%; min-height: 74px; padding: 14px 44px; width: fit-content; }
 .w-btn.h-btn:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 7px 18px rgba(222, 165, 0, .46); }
 .h-pop .w-btn { min-height: 74px; }
-@media (min-width: 761px) { .h-hero .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 380px) * 1.78))); } }
