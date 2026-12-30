@@ -56,8 +56,8 @@ a.h-btn { align-content: center; }
 .l-call .booking { margin-top: 28px; width: 100%; }
 
 /* Botón de la VSL: el mismo que el de /webinar. Con candado hasta que acaba el vídeo. */
-.w-btn.h-call { padding: 14px 12px; width: min(502px, 100%); }
-.h-call strong { display: block; font-size: clamp(1.02rem, .72rem + 1.35vw, 1.3rem); font-weight: 600; }
+.w-btn.h-call { padding: 14px 8px; width: min(502px, 100%); }
+.h-call strong { display: block; font-size: clamp(.88rem, 4.35vw, 1.3rem); font-weight: 600; }
 .h-call small { display: none; font-size: .86rem; font-weight: 500; letter-spacing: 0; margin-top: 3px; }
 .h-call.is-locked small { display: block; }
 .h-call .h-lock__i { display: inline-block; fill: none; height: 15px; margin: -3px 6px 0 0; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; vertical-align: middle; width: 15px; }
