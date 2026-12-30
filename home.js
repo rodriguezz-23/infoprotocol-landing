@@ -93,7 +93,7 @@
      El avance se guarda, así que recargar la página no obliga a empezar de cero. */
   var vsl = $("vsl");
   if (vsl) {
-    var KEY = "ip_vsl_" + VIDEO, seen = read(KEY) || { t: 0, ok: false }, open = false, started = false;
+    var KEY = "ip_vsl2_" + VIDEO, seen = read(KEY) || { t: 0, ok: false }, open = false, started = false;
     var unlock = function () {
       open = true;
       all("[data-call]").forEach(function (b) { b.classList.remove("is-locked"); b.removeAttribute("aria-disabled"); });
@@ -107,7 +107,7 @@
         }
       });
     });
-    player(vsl, { "big-play-button": "false", "controls-visible-on-load": "false", "play-bar-control": "false", "playback-rate-control": "false", autoplay: "false", resumable: "false" });
+    player(vsl, { "big-play-button": "false", "controls-visible-on-load": "false", "play-bar-control": "false", "playback-rate-control": "false", autoplay: "false", "silent-autoplay": "false", resumable: "false" });
     // Portada propia: al pulsarla desaparece y arranca el vídeo con sonido.
     $("vslPlay").addEventListener("click", function () {
       var v = vsl.querySelector("wistia-player"), cover = this;
@@ -115,8 +115,15 @@
       started = true;
       cover.classList.add("is-wait");
       var start = function () {
-        cover.remove(); v.muted = false; v.play();
-        if (!seen.ok && seen.t > 5) v.currentTime = seen.t; // sigue donde lo dejó
+        cover.remove(); v.muted = false;
+        var from = !seen.ok && seen.t > 5 ? seen.t : 0; // sigue donde lo dejó
+        Promise.resolve(v.play()).catch(function () {}).then(function () {
+          if (Math.abs((v.currentTime || 0) - from) > 3) v.currentTime = from;
+          // Al saltar de punto, Wistia a veces se queda en pausa: se le vuelve a dar.
+          var tries = 0, again = setInterval(function () {
+            if (v.state === "playing" || ++tries > 4) clearInterval(again); else v.play();
+          }, 400);
+        });
       };
       if (typeof v.play === "function") start(); else customElements.whenDefined("wistia-player").then(start);
     });
