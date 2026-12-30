@@ -105,7 +105,7 @@
         if (open) goTo("/llamada"); else vsl.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });
-    player(vsl, { "play-bar-control": "false", "playback-rate-control": "false", resumable: "true" });
+    player(vsl, { poster: location.origin + "/assets/vsl-cover.jpg", "play-bar-control": "false", "playback-rate-control": "false", resumable: "true" });
     if (seen.ok) unlock();
     else {
       var w = vsl.querySelector("wistia-player"), born = Date.now(), saved = seen.t;
