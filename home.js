@@ -93,7 +93,7 @@
      El avance se guarda, así que recargar la página no obliga a empezar de cero. */
   var vsl = $("vsl");
   if (vsl) {
-    var KEY = "ip_vsl_" + VIDEO, seen = read(KEY) || { t: 0, ok: false }, open = false;
+    var KEY = "ip_vsl_" + VIDEO, seen = read(KEY) || { t: 0, ok: false }, open = false, started = false;
     var unlock = function () {
       open = true;
       all("[data-call]").forEach(function (b) { b.classList.remove("is-locked"); b.removeAttribute("aria-disabled"); });
@@ -107,12 +107,17 @@
         }
       });
     });
-    player(vsl, { "big-play-button": "false", "controls-visible-on-load": "false", "play-bar-control": "false", "playback-rate-control": "false", resumable: "true" });
+    player(vsl, { "big-play-button": "false", "controls-visible-on-load": "false", "play-bar-control": "false", "playback-rate-control": "false", autoplay: "false", resumable: "false" });
     // Portada propia: al pulsarla desaparece y arranca el vídeo con sonido.
     $("vslPlay").addEventListener("click", function () {
       var v = vsl.querySelector("wistia-player"), cover = this;
+      if (started) return;
+      started = true;
       cover.classList.add("is-wait");
-      var start = function () { cover.remove(); v.play(); };
+      var start = function () {
+        cover.remove(); v.muted = false; v.play();
+        if (!seen.ok && seen.t > 5) v.currentTime = seen.t; // sigue donde lo dejó
+      };
       if (typeof v.play === "function") start(); else customElements.whenDefined("wistia-player").then(start);
     });
     // Cuenta atrás: baja mientras se ve el vídeo y se para si lo pausan.
@@ -126,6 +131,8 @@
       var w = vsl.querySelector("wistia-player"), born = Date.now(), saved = seen.t;
       var timer = setInterval(function () {
         var t = Number(w.currentTime) || 0, total = Number(w.duration) || 0;
+        // Hasta que no le dan al play no cuenta nada, y si el vídeo arranca solo se para.
+        if (!started) { if (w.state === "playing") w.pause(); t = 0; }
         if (t > seen.t && t - seen.t < 8) seen.t = t;
         if (total) count(total);
         if (total && seen.t >= total - 1) seen.ok = true;
