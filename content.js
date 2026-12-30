@@ -37,4 +37,26 @@ window.SITE = {
     ["nahuel-otro"],
     ["saul-victoria"],
   ],
+
+  // Landing principal y /clase: las capturas cortas van juntas en una tarjeta.
+  proofsHome: [
+    ["samuel-1cliente"],
+    ["samuel-10k", "samuel-600"],
+    ["eyuel-3cliente"],
+    ["hugo-6k", "hugo-pif"],
+    ["nahuel-1cliente"],
+    ["samuel-adsense"],
+    ["nahuel-4k", "abde-8k", "abde-3k"],
+    ["mario-contrato"],
+    ["leo-1cliente"],
+    ["eyuel-5k", "eyuel-2cliente"],
+    ["saul-2cliente"],
+    ["nahuel-2fichaje"],
+    ["samuel-2cliente"],
+    ["leo-2cliente"],
+    ["saul-1cliente"],
+    ["samuel-zapier"],
+    ["nahuel-otro"],
+    ["saul-victoria"],
+  ],
 };

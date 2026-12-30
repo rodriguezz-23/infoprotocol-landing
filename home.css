@@ -1,0 +1,51 @@
+/* Landing principal (/) y página de la clase (/clase). Se apoya en styles.css y webinar.css. */
+.h-logo { font-size: clamp(1.05rem, 1.5vw, 1.25rem); justify-content: center; text-decoration: none; }
+.h-hero { padding-bottom: 56px; }
+.h-btn { display: block; font-size: clamp(1.15rem, 1rem + .6vw, 1.3rem); line-height: 1.25; margin: 24px auto 0; max-width: 440px; }
+a.h-btn { align-content: center; }
+.h-video { background: #0b0b0b; position: relative; }
+.h-video img, .h-video wistia-player { display: block; height: 100%; inset: 0; object-fit: cover; position: absolute; width: 100%; }
+.h-video wistia-player { pointer-events: none; }
+.h-video button { align-items: center; background: none; border: 0; cursor: pointer; display: flex; inset: 0; justify-content: center; position: absolute; width: 100%; z-index: 2; }
+.h-video .w-video__play { box-shadow: 0 8px 40px rgba(0, 0, 0, .45); transition: transform .2s; }
+.h-video button:hover .w-video__play { transform: scale(1.06); }
+.h-video button:focus-visible { outline: 3px solid #FFD000; outline-offset: -5px; }
+@media (min-width: 761px) {
+  .h-hero .w-in { --v: min(780px, 68vw, max(500px, calc((100svh - 368px) * 1.78))); }
+  .h-hero { padding-top: 20px; }
+}
+
+.h-cta { padding-bottom: 30px; }
+.w-bio + .h-cta .h-btn { margin-top: 40px; }
+
+.h-sec { padding: 48px 0 40px; text-align: center; }
+.h-sec .w-title { font-size: clamp(1.625rem, 1.125rem + 2vw, 2.3rem); margin-top: 0; max-width: 27ch; text-wrap: balance; }
+.h-sec .h-btn { margin-top: 40px; }
+.h-sec--end { padding-bottom: 72px; }
+.h-sec .booking { margin-top: 28px; }
+
+.h-grid { display: grid; gap: 18px; margin-top: 32px; }
+.h-card { background: #141414; border: 1px solid rgba(255, 208, 0, .28); border-radius: 20px; padding: 14px 14px 24px; }
+.h-card img { border-radius: 13px; display: block; height: auto; width: 100%; }
+.h-card h3 { color: #fff; font-size: clamp(1.12rem, 1rem + .5vw, 1.35rem); letter-spacing: -.02em; margin: 20px 0 0; }
+.h-card p { color: #c4c4c4; font-size: clamp(.95rem, .9rem + .2vw, 1.05rem); line-height: 1.6; margin: 10px auto 0; max-width: 46ch; text-wrap: pretty; }
+@media (min-width: 761px) { .h-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Carrusel en una sola fila */
+.h-sec .proofs { margin-top: 32px; }
+
+/* Ventana de acceso */
+.h-pop { background: none; border: 0; margin: auto; max-height: 100dvh; max-width: none; overflow: auto; padding: 14px; width: min(488px, 100%); }
+.h-pop::backdrop { background: rgba(0, 0, 0, .78); }
+.h-pop .w-form { margin: 0; padding: 22px 18px 18px; position: relative; width: 100%; }
+.h-pop__top { padding: 0 34px 4px; text-align: center; }
+.h-pop__top h2 { color: #111; font-size: 1.4rem; letter-spacing: -.03em; line-height: 1.2; }
+.h-pop__top p { color: #5c5c66; font-size: .95rem; margin-top: 6px; }
+.h-pop__x { align-items: center; background: #f3f3f5; border: 0; border-radius: 50%; color: #333; cursor: pointer; display: flex; font-size: 21px; height: 36px; justify-content: center; line-height: 1; padding: 0; position: absolute; right: 12px; top: 12px; width: 36px; }
+.h-check { align-items: flex-start; color: #4a4a55; cursor: pointer; display: flex; font-size: .82rem; gap: 10px; line-height: 1.45; padding: 2px 4px; }
+.wf .h-check input { accent-color: #111; flex: none; height: 20px; margin: 0; padding: 0; width: 20px; }
+.h-check a { color: #111; }
+.h-pop .w-btn { min-height: 64px; }
+html.is-pop { overflow: hidden; }
+.h-hero .w-h1 .hl { white-space: nowrap; }
+.h-pop .w-form { box-shadow: none; }
