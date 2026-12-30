@@ -74,3 +74,4 @@ a.h-btn { align-content: center; }
 .h-video button:focus-visible { outline: 3px solid #FFD000; outline-offset: -5px; }
 .h-video.is-hint { animation: h-hint 1s ease .35s; }
 @keyframes h-hint { 40% { box-shadow: 0 0 0 5px #FFD000; } }
+.h-nb { white-space: nowrap; }
