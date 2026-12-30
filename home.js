@@ -115,13 +115,20 @@
       var start = function () { cover.remove(); v.play(); };
       if (typeof v.play === "function") start(); else customElements.whenDefined("wistia-player").then(start);
     });
+    // Cuenta atrás: baja mientras se ve el vídeo y se para si lo pausan.
+    var shown, count = function (total) {
+      var r = Math.max(0, Math.ceil(total - 1 - seen.t)), txt = Math.floor(r / 60) + ":" + ("0" + r % 60).slice(-2);
+      if (txt !== shown) { shown = txt; all("[data-left]").forEach(function (n) { n.textContent = txt; }); }
+    };
     if (seen.ok) unlock();
     else {
+      if (seen.t) count(696.35); // duración de la VSL actual, hasta que Wistia da la real
       var w = vsl.querySelector("wistia-player"), born = Date.now(), saved = seen.t;
       var timer = setInterval(function () {
         var t = Number(w.currentTime) || 0, total = Number(w.duration) || 0;
         if (t > seen.t && t - seen.t < 8) seen.t = t;
-        if (total && seen.t >= total - 3) seen.ok = true;
+        if (total) count(total);
+        if (total && seen.t >= total - 1) seen.ok = true;
         if (seen.ok || seen.t - saved > 5) { saved = seen.t; store(KEY, seen); }
         // Si el vídeo no llega a cargar (bloqueadores), el botón no se queda cerrado para siempre.
         if (seen.ok || (!total && Date.now() - born > 60000)) { clearInterval(timer); unlock(); }

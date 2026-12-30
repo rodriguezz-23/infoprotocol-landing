@@ -62,6 +62,8 @@ a.h-btn { align-content: center; }
 .h-call.is-locked small { display: block; }
 .h-reloj { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.1em; line-height: 1; margin-right: 6px; }
 
+.h-left { font-variant-numeric: tabular-nums; font-weight: 600; }
+
 /* Cabecera y vídeo de la VSL */
 .h-bar .logo { color: #000; font-size: 1.08rem; justify-content: center; }
 .h-bar .logo__word { color: #000; font-weight: 500; }
