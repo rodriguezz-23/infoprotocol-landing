@@ -101,10 +101,20 @@
     all("[data-call]").forEach(function (b) {
       b.addEventListener("click", function (e) {
         e.preventDefault();
-        if (open) goTo("/llamada"); else vsl.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (open) goTo("/llamada"); else {
+          vsl.scrollIntoView({ behavior: "smooth", block: "center" });
+          vsl.classList.remove("is-hint"); void vsl.offsetWidth; vsl.classList.add("is-hint");
+        }
       });
     });
-    player(vsl, { poster: location.origin + "/assets/vsl-cover.jpg", "play-bar-control": "false", "playback-rate-control": "false", resumable: "true" });
+    player(vsl, { "big-play-button": "false", "controls-visible-on-load": "false", "play-bar-control": "false", "playback-rate-control": "false", resumable: "true" });
+    // Portada propia: al pulsarla desaparece y arranca el vídeo con sonido.
+    $("vslPlay").addEventListener("click", function () {
+      var v = vsl.querySelector("wistia-player"), cover = this;
+      cover.classList.add("is-wait");
+      var start = function () { cover.remove(); v.play(); };
+      if (typeof v.play === "function") start(); else customElements.whenDefined("wistia-player").then(start);
+    });
     if (seen.ok) unlock();
     else {
       var w = vsl.querySelector("wistia-player"), born = Date.now(), saved = seen.t;
