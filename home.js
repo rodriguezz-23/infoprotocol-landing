@@ -168,32 +168,36 @@
   if ($("clase")) player($("clase"), {});
   var cal = $("calendar");
   if (cal) {
-    var q = "", lead = read("ip_lead"), s = source(), frame;
-    if (lead) q += "&name=" + encodeURIComponent(lead.nombre) + "&email=" + encodeURIComponent(lead.email);
-    KEYS.slice(0, 5).forEach(function (k) { if (s[k]) q += "&" + k + "=" + encodeURIComponent(s[k]); });
-    $("bookLink").href = data.bookingUrl + (q ? "?" + q.slice(1) : "");
+    // Datos del formulario y UTM, para no volver a pedirlos y saber de dónde viene cada llamada.
+    var p = new URLSearchParams(), lead = read("ip_lead"), s = source(), frame, booked = false;
+    if (lead) {
+      var parts = lead.nombre.split(" ");
+      p.set("full_name", lead.nombre); p.set("name", lead.nombre);
+      p.set("first_name", parts[0]); if (parts[1]) p.set("last_name", parts.slice(1).join(" "));
+      p.set("email", lead.email); p.set("phone", (lead.telefono || "").replace(/\s+/g, ""));
+    }
+    KEYS.forEach(function (k) { if (s[k]) p.set(k, s[k]); });
+    var url = data.bookingUrl + (p.toString() ? "?" + p : "");
+    $("bookLink").href = url;
     var load = function () {
       if (frame) return;
       frame = d.createElement("iframe");
-      frame.src = data.bookingUrl + "?embed_domain=" + encodeURIComponent(location.host) +
-        "&embed_type=Inline&hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1" +
-        "&background_color=0d0d0d&text_color=ffffff&primary_color=ffd000" + q;
+      frame.src = url;
+      frame.id = data.bookingUrl.split("/").pop() + "_clase";
       frame.title = "Reserva tu llamada";
+      frame.allow = "payment";
       frame.setAttribute("scrolling", "no");
       frame.addEventListener("load", function () { var l = cal.querySelector(".booking__loading"); if (l) l.remove(); });
       cal.appendChild(frame);
+      // Script de GoHighLevel: ajusta el alto del calendario y lleva a /confirmacion al reservar.
+      var js = d.createElement("script"); js.src = "https://link.msgsndr.com/js/form_embed.js"; d.body.appendChild(js);
     };
     window.addEventListener("message", function (e) {
-      if (!frame || !/(^|\.)calendly\.com$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
-      var m = e.data;
-      if (m && m.event === "calendly.event_scheduled") {
-        track("Schedule", { content_name: "Llamada de acceso" });
-        setTimeout(function () { goTo("/confirmacion"); }, 600);
-      }
-      if (m && m.event === "calendly.page_height" && m.payload) {
-        var h = parseInt(m.payload.height, 10);
-        if (h > 150) frame.style.height = h + "px";
-      }
+      if (!frame || e.source !== frame.contentWindow || booked) return;
+      var m = typeof e.data === "string" ? e.data : JSON.stringify(e.data || "");
+      if (m.indexOf("msgsndr-booking-complete") === -1) return;
+      booked = true;
+      track("Schedule", { content_name: "Llamada de acceso" });
     });
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: "900px 0px" });

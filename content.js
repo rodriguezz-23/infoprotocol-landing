@@ -2,8 +2,8 @@
  * INFOPROTOCOL: contenido editable de la landing.
  */
 window.SITE = {
-  // Enlace de Calendly de Infoprotocol.
-  bookingUrl: "https://calendly.com/infoprotocol/llamada-acceso",
+  // Calendario "Llamada de Acceso" de GoHighLevel (el del VSL), insertado en /clase.
+  bookingUrl: "https://api.leadconnectorhq.com/widget/booking/wrdb0evoTHWzMTlwe0hc",
 
   // ID del Píxel de Meta (solo números). Vacío = el píxel no se carga.
   metaPixelId: "1510463840973579",

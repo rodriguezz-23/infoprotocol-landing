@@ -68,3 +68,9 @@ html.is-pop { overflow: hidden; }
 .c-cases .proofs { margin-top: 32px; }
 @media (min-width: 761px) { .c-steps { width: var(--v); } .c-step { padding: 22px; } }
 .c-cases .w-sub { margin: 12px auto 0; }
+
+/* Calendario de GoHighLevel en /clase */
+#agenda .booking { background: #fff; border: 1px solid #F3DC86; border-radius: 22px; box-shadow: 0 0 0 5px rgba(255, 208, 0, .1), 0 18px 60px rgba(255, 200, 0, .2); max-width: 1080px; overflow: hidden; }
+#agenda .booking__cal { background: #fff; }
+#agenda .booking__cal iframe { height: 720px; }
+#agenda .booking__loading { color: #555; min-height: 300px; }
