@@ -127,6 +127,12 @@
       };
       if (typeof v.play === "function") start(); else customElements.whenDefined("wistia-player").then(start);
     });
+    // La foto fija solo se ve mientras carga: después se deja ver la miniatura en bucle de Wistia.
+    var loop = setInterval(function () {
+      var v = vsl.querySelector("wistia-player");
+      if (started) clearInterval(loop);
+      else if (v.state === "beforeplay" && Number(v.duration) > 0) { clearInterval(loop); setTimeout(function () { vsl.classList.add("is-loop"); }, 700); }
+    }, 300);
     // Cuenta atrás: baja mientras se ve el vídeo y se para si lo pausan.
     var shown, count = function (total) {
       var r = Math.max(0, Math.ceil(total - 1 - seen.t)), txt = Math.floor(r / 60) + ":" + ("0" + r % 60).slice(-2);

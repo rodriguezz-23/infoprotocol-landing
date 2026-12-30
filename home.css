@@ -71,6 +71,8 @@ a.h-btn { align-content: center; }
 .h-video { position: relative; }
 .h-video button { background: none; border: 0; cursor: pointer; inset: 0; padding: 0; position: absolute; width: 100%; z-index: 2; }
 .h-video button img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.h-video button img { transition: opacity .4s; }
+.h-video.is-loop button img { opacity: 0; }
 .h-video .w-video__play { box-shadow: 0 8px 36px rgba(0, 0, 0, .4); left: 50%; position: absolute; top: 62%; transform: translate(-50%, -50%); transition: opacity .2s; }
 .h-video .is-wait .w-video__play { opacity: .5; }
 .h-video button:focus-visible { outline: 3px solid #FFD000; outline-offset: -5px; }
