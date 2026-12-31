@@ -180,7 +180,7 @@
       frame.setAttribute("scrolling", "no");
       // El "Cargando" se queda hasta que el calendario avisa de su altura (o 8 s después de cargar, por si no avisa).
       var ready = function () { var l = cal.querySelector(".booking__loading"); if (!l) return; l.style.opacity = 0; setTimeout(function () { l.remove(); }, 250); };
-      var loaded = false, sized = function () { return parseFloat(frame.style.height) > 400; };
+      var loaded = false, sized = function () { return parseFloat(frame.style.height) > 400 && frame.style.visibility !== "hidden"; };
       frame.addEventListener("load", function () { loaded = true; if (sized()) ready(); setTimeout(ready, 8000); });
       new MutationObserver(function () { if (loaded && sized()) ready(); }).observe(frame, { attributes: true, attributeFilter: ["style"] });
       cal.appendChild(frame);
