@@ -60,9 +60,11 @@ a.h-btn { align-content: center; }
 
 /* Calendario de GoHighLevel en /llamada */
 .l-call .booking { background: #fff; border: 1px solid #F3DC86; border-radius: 22px; box-shadow: 0 0 0 5px rgba(255, 208, 0, .1), 0 18px 60px rgba(255, 200, 0, .2); max-width: 1080px; overflow: hidden; }
-.l-call .booking__cal { background: #fff; }
-.l-call .booking__cal iframe { height: 720px; }
-.l-call .booking__loading { color: #555; min-height: 300px; }
+.l-call .booking__cal { background: #fff; min-height: 660px; position: relative; }
+.l-call .booking__cal iframe { border: 0; display: block; height: 720px; min-height: 660px; width: 100%; }
+.l-call .booking__loading { align-items: center; background: #fff; color: #555; display: flex; font-size: 1rem; gap: 12px; inset: 0; justify-content: center; position: absolute; transition: opacity .25s; z-index: 2; }
+.l-call .booking__loading span { animation: calspin .8s linear infinite; border: 3px solid #E4E4E4; border-radius: 50%; border-top-color: #FFD000; height: 26px; width: 26px; }
+@keyframes calspin { to { transform: rotate(360deg); } }
 @media (min-width: 900px) { .l-call .booking__cal iframe { margin-top: -44px; } }
 .l-call .booking { margin-top: 28px; width: 100%; }
 

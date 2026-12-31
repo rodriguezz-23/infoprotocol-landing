@@ -178,7 +178,11 @@
       frame.title = "Reserva tu llamada";
       frame.allow = "payment";
       frame.setAttribute("scrolling", "no");
-      frame.addEventListener("load", function () { var l = cal.querySelector(".booking__loading"); if (l) l.remove(); });
+      // El "Cargando" se queda hasta que el calendario avisa de su altura (o 8 s después de cargar, por si no avisa).
+      var ready = function () { var l = cal.querySelector(".booking__loading"); if (!l) return; l.style.opacity = 0; setTimeout(function () { l.remove(); }, 250); };
+      var loaded = false, sized = function () { return parseFloat(frame.style.height) > 400; };
+      frame.addEventListener("load", function () { loaded = true; if (sized()) ready(); setTimeout(ready, 8000); });
+      new MutationObserver(function () { if (loaded && sized()) ready(); }).observe(frame, { attributes: true, attributeFilter: ["style"] });
       cal.appendChild(frame);
       // Script de GoHighLevel: ajusta el alto del calendario y lleva a /confirmacion al reservar.
       var js = d.createElement("script"); js.src = "https://link.msgsndr.com/js/form_embed.js"; d.body.appendChild(js);
