@@ -73,9 +73,7 @@ a.h-btn { align-content: center; }
 .h-call strong { display: block; font-size: clamp(.88rem, 4.35vw, 1.3rem); font-weight: 600; }
 .h-call small { display: none; font-size: .86rem; font-weight: 500; letter-spacing: 0; margin-top: 3px; }
 .h-call.is-locked small { display: block; }
-.h-reloj { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.1em; line-height: 1; margin-right: 6px; }
 
-.h-left { font-variant-numeric: tabular-nums; font-weight: 600; }
 
 /* Cabecera y vídeo de la VSL */
 .h-bar .logo { color: #000; font-size: 1.08rem; justify-content: center; }
